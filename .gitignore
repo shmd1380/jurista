@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+out/
+
+# Env & editors
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+
+# OS
+.DS_Store
