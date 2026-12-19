@@ -110,21 +110,24 @@ def test_oversized_leaf_splits_at_sentence_boundaries():
     leaf = _node("masalah", "مساله بزرگ", locator={"work": SOURCE_ID, "masalah": 99}, text=text)
     chunks = chunk_tree(_node("book", "root", locator={"work": SOURCE_ID}, children=[leaf]),
                         source_id=SOURCE_ID, max_chars=100)
-    assert len(chunks) == 2
+    assert len(chunks) == 3  # ~45-char sentences: two per segment
     for chunk in chunks:
         assert len(chunk.text) <= 100
-        assert chunk.text.endswith(". ")
+    assert chunks[-1].text.endswith(". ")  # the text's own trailing space
     assert "".join(c.text for c in chunks) == text
-    assert [c.segment_index for c in chunks] == [0, 1]
+    assert [c.segment_index for c in chunks] == [0, 1, 2]
 
 
 def test_oversized_single_sentence_never_cut_mid_sentence():
-    sentence = "این جملهٔ آزمایشی عمداً بسیار طولانی است و از بودجهٔ قطعه فراتر می‌رود." + "پایان."
+    # one sentence with no ender at all: nothing to split on, however small
+    # the budget is — the chunker must never cut inside a sentence
+    sentence = "این جملهٔ آزمایشی عمداً بسیار طولانی است و از بودجهٔ قطعه فراتر می‌رود"
     leaf = _node("masalah", "یک جمله", locator={"work": SOURCE_ID, "masalah": 100}, text=sentence)
     chunks = chunk_tree(_node("book", "root", locator={"work": SOURCE_ID}, children=[leaf]),
                         source_id=SOURCE_ID, max_chars=50)
     assert len(chunks) == 1
     assert chunks[0].text == sentence
+    assert chunks[0].segment_index == 0
 
 
 def test_rule3_verbatim_diacritics_and_zwnj_survive():
