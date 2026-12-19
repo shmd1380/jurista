@@ -1,0 +1,57 @@
+name: jurista
+
+# Three editions share one code base (D-13): profiles select the deployment.
+# Rule 2: component location is configuration, not code.
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: jurista
+      POSTGRES_PASSWORD: jurista
+      POSTGRES_DB: jurista
+    ports:
+      - "5432:5432"
+    volumes:
+      - jurista_pgdata:/var/lib/postgresql/data
+    profiles: [e1-web, e2-office, e3-offline]
+
+  backend:
+    build: ./backend
+    environment:
+      EDITION: ${EDITION:-e1-web}
+      DATABASE_URL: postgresql+psycopg://jurista:jurista@db:5432/jurista
+      MODEL_BASE_URL: ${MODEL_BASE_URL:-http://vllm:8000/v1}
+      MODEL_NAME: ${MODEL_NAME:-unset}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    profiles: [e1-web, e2-office, e3-offline]
+
+  vllm:
+    image: vllm/vllm-openai:latest
+    command: ["--model", "${MODEL_NAME:-unset}"]
+    volumes:
+      - ${MODEL_DIR:-~/.cache/huggingface}:/root/.cache/huggingface
+    profiles: [e1-web, e2-office]
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - jurista_ollama:/root/.ollama
+    profiles: [e3-offline]
+
+  frontend:
+    build: ./app
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    profiles: [e1-web]
+
+volumes:
+  jurista_pgdata:
+  jurista_ollama:
