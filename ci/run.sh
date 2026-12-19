@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Jurista CI entry point — the ONLY place CI logic lives.
+#
+# .github/workflows/ci.yml is deliberately a thin, byte-stable wrapper that
+# just runs this script: all lint/test steps belong here so they can evolve
+# through ordinary PRs. (The automation GitHub App cannot modify workflow
+# files without the owner-only Workflows scope; see issue #8.)
+#
+# Usage: bash ci/run.sh   (works from any cwd)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "==> Python $(python3 --version)"
+
+echo "==> Installing declared dependencies (pyproject [dev] extras)"
+python3 -m pip install --quiet --disable-pip-version-check \
+  './backend[dev]' './ingestion[dev]'
+
+echo "==> ruff (backend)"
+(cd backend && python3 -m ruff check .)
+
+echo "==> ruff (ingestion)"
+(cd ingestion && python3 -m ruff check .)
+
+echo "==> backend tests"
+(cd backend && python3 -m pytest tests -q)
+
+echo "==> ingestion tests"
+(cd ingestion && python3 -m pytest tests -q)
+
+echo "==> OK: lint clean, all tests passing"

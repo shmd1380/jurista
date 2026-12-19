@@ -22,13 +22,13 @@ def _lookup(source_id: str, locator: str) -> str | None:
 
 
 def _cite(**kwargs) -> Citation:
-    base = dict(
-        citation_id="S1",
-        source_id=SOURCE_ID,
-        layer="L6",
-        locator="tahrir-al-wasilah:m12",
-        snippet="متن آزمایشی",
-    )
+    base = {
+        "citation_id": "S1",
+        "source_id": SOURCE_ID,
+        "layer": "L6",
+        "locator": "tahrir-al-wasilah:m12",
+        "snippet": "متن آزمایشی",
+    }
     base.update(kwargs)
     return Citation(**base)
 

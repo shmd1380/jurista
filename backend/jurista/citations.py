@@ -36,16 +36,16 @@ Gate modes:
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 from .normalization import normalize_for_matching
 
 __all__ = [
-    "Citation",
     "DEFAULT_LAYER_SCHEMES",
-    "GateReport",
     "LAYERS",
+    "Citation",
+    "GateReport",
     "gate_answer",
     "parse_citation_markers",
     "validate_citation",

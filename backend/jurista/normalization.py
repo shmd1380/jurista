@@ -39,13 +39,13 @@ import re
 import unicodedata
 
 __all__ = [
-    "strip_tashkil",
-    "unify_letters",
-    "unify_digits",
     "drop_zero_width",
-    "repair_keyboard_layout",
-    "normalize_for_matching",
     "keyboard_candidates",
+    "normalize_for_matching",
+    "repair_keyboard_layout",
+    "strip_tashkil",
+    "unify_digits",
+    "unify_letters",
 ]
 
 # --- character classes -------------------------------------------------------
