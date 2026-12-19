@@ -16,7 +16,7 @@ flag (backend default False, from Settings).
 Violation codes (returned in GateReport.violations):
 
 * ``unknown-source``            — source_id not in the registered set
-* ``invalid-layer``             — layer not in L1..L5
+* ``invalid-layer``             — layer not in L1..L7
 * ``invalid-locator``           — locator empty / whitespace / wrong
                                   segment count for the layer's scheme
 * ``summary-attribution-blocked`` — citation without a verbatim snippet
@@ -53,17 +53,19 @@ __all__ = [
 
 CITATION_MARKER_RE = re.compile(r"\[S\d+\]")
 
-LAYERS = frozenset({"L1", "L2", "L3", "L4", "L5"})
+LAYERS = frozenset({f"L{i}" for i in range(1, 8)})
 
-# Mirrors sources/registry.yaml (citation_scheme per layer). The registry
-# file is authoritative; if they drift, the registry loader ticket realigns
-# this table.
+# Mirrors sources/registry.yaml (citation_scheme per layer, D-09 layers).
+# The registry file is authoritative; if they drift, the registry loader
+# ticket realigns this table.
 DEFAULT_LAYER_SCHEMES = {
-    "L1": "surah:ayah",
+    "L1": "book:volume:page | book:hadith_no",
     "L2": "book:volume:page | book:hadith_no",
-    "L3": "work:volume:page",
-    "L4": "work:masalah | work:issue_no",
-    "L5": "site:question_id",
+    "L3": "work:root:entry | work:volume:page",
+    "L4": "work:volume:page | work:entry_no",
+    "L5": "work:volume:page",
+    "L6": "work:masalah | work:issue_no",
+    "L7": "work:volume:page | site:question_id",
 }
 
 
@@ -73,7 +75,7 @@ class Citation:
 
     citation_id: str   # e.g. "S1" — matches the [S1] marker in the draft
     source_id: str     # registry id, e.g. "risalah.tahrir-al-wasilah"
-    layer: str         # L1..L5 per sources/registry.yaml
+    layer: str         # L1..L7 per sources/registry.yaml (D-09)
     locator: str       # segments per the layer's citation_scheme
     snippet: str = ""  # verbatim quote; empty only in summary mode
 
