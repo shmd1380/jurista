@@ -68,7 +68,7 @@ _LETTER_MAP = {
     "\u0649": "\u064a",  # ى alef maksura
     "\u06cc": "\u064a",  # ی farsi yeh
     "\u0626": "\u064a",  # ئ yeh with hamza
-    # kaf family -> Arabic yeh U+064A
+    # kaf family -> Arabic kaf U+0643
     "\u06a9": "\u0643",  # ک keheh
     # teh marbuta -> heh
     "\u0629": "\u0647",  # ة
