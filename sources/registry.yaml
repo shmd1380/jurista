@@ -2,81 +2,114 @@
 # Jurista — Source Registry (v0.1)
 # =============================================================================
 # Single source of truth for what the system may read from and cite. Content
-# enters any index only after being registered here (docs/ARCHITECTURE.md,
-# corpus section; binding rule 5). Layer ids/names mirror that section; if
-# the two drift, ARCHITECTURE.md wins and this file is corrected.
+# enters any index only after being registered here (ARCHITECTURE.md §4.3
+# and §13; binding rule 5). Layer ids/names mirror ARCHITECTURE.md §4.1/§4.2
+# (decision D-09); if the two drift, ARCHITECTURE.md wins and this file is
+# corrected.
 #
-# Layer semantics, strongest evidentiary weight first:
-#   L1 Quran      - canonical Qur'anic text; cited by surah:ayah; attribution only
-#   L2 Hadith     - the four books + Nahj al-Balagha; cited by book/volume/page
-#                   or hadith number
-#   L3 Classical  - pre-modern fiqh works (Shara'i al-Islam, Sharh al-Lum'a,
-#                   Jawahir al-Kalam ...); cited by work/volume/page
-#   L4 Risalah    - contemporary practical treatises (tawdih al-masa'il,
-#                   'urwah commentaries ...); cited by work/masalah or issue no.
-#   L5 Portals    - official marja' istifta' archives; cited by site/question id
-#
-# v0.1 status: intentionally EMPTY of entries. The vertical slice (one
-# risalah, end to end) registers its source here as its first step.
+# v0.1 status: schema + layers only; `entries` is intentionally EMPTY. The
+# vertical slice (one risalah, end to end) registers its source here as its
+# first step; see the v0.1 issues.
 # =============================================================================
 version: 1
 
 layers:
   - id: L1
-    names: {ar: "القرآن الکریم", fa: "قرآن کریم", en: "Quran"}
-    citation_scheme: "surah:ayah"
-    retrieval_default: true
-    notes: >
-      Attribution only. Tafsir works may NOT be registered under L1; by
-      their nature they belong to L3.
-
-  - id: L2
-    names: {ar: "الکتب الاربعة", fa: "کتب اربعه", en: "Hadith corpus"}
+    slug: core_hadith
+    names: {ar: "الكتب الأربعة", fa: "کتب اربعه", en: "Core hadith"}
+    works: "al-Kafi (al-Kulayni); Man la yahduruh al-faqih (al-Saduq); Tahdhib al-ahkam (al-Tusi); al-Istibsar (al-Tusi); Wasa'il al-shia; Mustadrak al-wasa'il"
     citation_scheme: "book:volume:page | book:hadith_no"
     retrieval_default: true
     notes: >
-      al-Kafi, Man la yahduruh al-faqih, Tahdhib al-ahkam, al-Istibsar,
-      plus Nahj al-Balagha. Sanad text is display-only; retrieval keys use
-      the normalized form (binding rule 3).
+      Primary evidence layer (§4.1). Sanad text is display-only; retrieval
+      keys use the normalized form (binding rule 3). Hadith numbers differ
+      across printed editions — every citation pins the exact edition (§4.3).
+
+  - id: L2
+    slug: wider_imami
+    names: {ar: "المصادر الإمامية الموسعة", fa: "منابع امامیه موسع", en: "Wider Imami"}
+    works: "Bihar al-anwar; Nahj al-balagha; al-Sahifa al-sajjadiyya; al-Wafi"
+    citation_scheme: "book:volume:page | book:hadith_no"
+    retrieval_default: true
+    notes: >
+      Breadth layer beyond the Four Books. Nahj al-balagha cites by
+      sermon/letter number within its edition pin.
 
   - id: L3
-    names: {ar: "الفقه المتقدم", fa: "فقه متقدم", en: "Classical fiqh"}
+    slug: lexical_dictionaries
+    names: {ar: "المعاجم", fa: "فرهنگ‌های لغت", en: "Lexical dictionaries"}
+    works: "Lisan al-arab (Ibn Manzur, d. 711 AH); Taj al-'arus min jawahir al-qamus (al-Zabidi)"
+    citation_scheme: "work:root:entry | work:volume:page"
+    retrieval_default: true
+    notes: >
+      The lexical-root anchor of the analytical dictionary (§4.4). Entries
+      cite root letter + headword within the pinned edition.
+
+  - id: L4
+    slug: rijal
+    names: {ar: "علم الرجال", fa: "علم رجال", en: "Narrator evaluation"}
+    works: "Rijal al-tusi; Rijal al-najashi; Mu'jam rijal al-hadith (al-Khoei); comparable works"
+    citation_scheme: "work:volume:page | work:entry_no"
+    retrieval_default: true
+    notes: >
+      Narrator biographies. Entry numbers differ across editions; the
+      edition pin is mandatory.
+
+  - id: L5
+    slug: usul
+    names: {ar: "أصول الفقه", fa: "اصول فقه", en: "Usul al-fiqh"}
+    works: "Mabadi al-wusul (al-Allamah al-Hilli); Risalat al-dirasat (al-Tabataba'i); comparable works"
     citation_scheme: "work:volume:page"
     retrieval_default: true
     notes: >
-      Pre-modern juristic works through the Qajar-era jawami' al-kalim.
-      Edition locking is mandatory per entry: page locators are
-      meaningless without the edition they refer to.
+      Methodology works backing proof-theory questions.
 
-  - id: L4
-    names: {ar: "الرسائل العملیة", fa: "رساله‌های عملیه", en: "Practical treatises"}
+  - id: L6
+    slug: modern_risalah
+    names: {ar: "الرسائل العملية", fa: "رساله‌های عملیه", en: "Modern risalahs"}
+    works: "Tawzih al-masail of living/recent maraji (Sistani, Khamenei, Makarim Shirazi, Wahid Khorasani, ...)"
     citation_scheme: "work:masalah | work:issue_no"
     retrieval_default: true
     notes: >
-      Post-1900 risalahs and 'urwah commentaries, including modern
-      istifta' collections in book form. The v0.1 vertical slice draws
-      its single source from this layer.
+      RESEARCH EVIDENCE ONLY (§4.2, D-03): proves a qawl mashhur, an ijma'
+      or the shuhra of a fatwa; never functions as a taqlid criterion. The
+      system applies no taqlid standard of its own.
 
-  - id: L5
-    names: {fa: "پایگاه‌های مراجع", en: "Marja' portals"}
-    citation_scheme: "site:question_id"
+  - id: L7
+    slug: contemporary
+    names: {ar: "القضایا المعاصرة", fa: "موضوعات معاصر", en: "Contemporary issues"}
+    works: "Modern finance, bioethics, digital transactions; licensed istifta' archives"
+    citation_scheme: "work:volume:page | site:question_id"
     retrieval_default: false
     notes: >
-      Official istifta' archives of living maraji'. Non-archival: opt-in
-      at query time, never silently mixed into corpus answers.
+      Opt-in at query time (§4.2); never silently mixed into corpus answers.
 
-entries: []
-# Entry schema (enforced by ingestion; example shape for the first entry):
+# -----------------------------------------------------------------------------
+# Mandatory metadata for every entry (ARCHITECTURE.md §4.3):
+#   source_id        - stable slug, e.g. "risalah.<marja>.<edition-year>"
+#   layer            - one of the layer ids above (L1..L7)
+#   title            - work title (display string; never normalized, rule 3)
+#   author_death_h   - author with Hijri death date
+#   edition          - PRINTED EDITION PIN: publisher, year, volume-specific
+#                      hadith numbering (hadith numbers differ across printed
+#                      editions; without the pin the citation chain is
+#                      unverifiable)
+#   provenance       - digitization source (e.g. al-islam.org, wikishia.net,
+#                      qaf.ai) + license status (open item O-2 gates batches)
+#   checksum         - content checksum per canonical text (§15 risk 6)
+#   files            - relative paths of the digitized text
+#   status           - registered | ingested | indexed
 #
+# Example shape for the vertical-slice risalah (filled at onboarding):
 # entries:
-#   - source_id: risalah.<slug>            # unique, stable
-#     layer: L4                            # one of the layer ids above
-#     title:
-#       fa: "تحریر الوسیلة"                # display title — never normalized
-#       en: "Tahrir al-Wasilah"
-#     author: "Imam Khomeini"
-#     edition: "vols. 1-2, imprint, year"  # locator-locked edition
-#     language: fa
-#     files:
-#       - {path: corpus/tahrir-wasilah/v1.pdf, format: pdf}
-#     status: registered                    # registered | ingested | indexed
+#   - source_id: risalah.<slug>
+#     layer: L6
+#     title: {fa: "…", ar: "…"}
+#     author_death_h: "…"
+#     edition: {publisher: "…", year: "…", hadith_numbering: "n/a"}
+#     provenance: {source: "…", license: "…"}
+#     checksum: "sha256:…"
+#     files: [{path: "sources/<slug>/text.txt", format: "txt"}]
+#     status: registered
+# -----------------------------------------------------------------------------
+entries: []
