@@ -25,7 +25,7 @@ def _cite(**kwargs) -> Citation:
     base = dict(
         citation_id="S1",
         source_id=SOURCE_ID,
-        layer="L4",
+        layer="L6",
         locator="tahrir-al-wasilah:m12",
         snippet="متن آزمایشی",
     )
@@ -86,16 +86,16 @@ def test_invalid_locator_blocked():
 
 
 def test_layer_scheme_segment_counts():
-    # L1 surah:ayah accepts exactly two segments
+    # L1 hadith-style locators accept 2 or 3 segments (D-09 layers)
     ok = gate_answer(
-        [Citation(citation_id="S1", source_id=SOURCE_ID, layer="L1", locator="2:255", snippet="")],
+        [Citation(citation_id="S1", source_id=SOURCE_ID, layer="L1", locator="al-kafi:v14:p251", snippet="")],
         registered_source_ids=REGISTERED,
         chunk_text_lookup=_lookup,
         allow_summary_attribution=True,
     )
     assert ok.allowed and ok.mode == "summary"
     bad = gate_answer(
-        [Citation(citation_id="S1", source_id=SOURCE_ID, layer="L1", locator="2", snippet="")],
+        [Citation(citation_id="S1", source_id=SOURCE_ID, layer="L1", locator="al-kafi", snippet="")],
         registered_source_ids=REGISTERED,
         chunk_text_lookup=_lookup,
         allow_summary_attribution=True,
@@ -176,4 +176,4 @@ def test_parse_citation_markers_unique_ordered():
 
 
 def test_default_layer_schemes_cover_all_layers():
-    assert set(DEFAULT_LAYER_SCHEMES) == {"L1", "L2", "L3", "L4", "L5"}
+    assert set(DEFAULT_LAYER_SCHEMES) == {"L1", "L2", "L3", "L4", "L5", "L6", "L7"}
