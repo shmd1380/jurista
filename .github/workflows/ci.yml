@@ -17,6 +17,12 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # This repo stores git objects in SHA-256 format. Without this env var,
+    # actions/checkout@v4 inits the local repo as SHA-1 and the fetch dies
+    # with "couldn't find remote ref" (exit 128) — actions/checkout#1843.
+    # Do not remove.
+    env:
+      GIT_DEFAULT_HASH: sha256
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
