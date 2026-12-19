@@ -1,0 +1,82 @@
+# =============================================================================
+# Jurista — Source Registry (v0.1)
+# =============================================================================
+# Single source of truth for what the system may read from and cite. Content
+# enters any index only after being registered here (docs/ARCHITECTURE.md,
+# corpus section; binding rule 5). Layer ids/names mirror that section; if
+# the two drift, ARCHITECTURE.md wins and this file is corrected.
+#
+# Layer semantics, strongest evidentiary weight first:
+#   L1 Quran      - canonical Qur'anic text; cited by surah:ayah; attribution only
+#   L2 Hadith     - the four books + Nahj al-Balagha; cited by book/volume/page
+#                   or hadith number
+#   L3 Classical  - pre-modern fiqh works (Shara'i al-Islam, Sharh al-Lum'a,
+#                   Jawahir al-Kalam ...); cited by work/volume/page
+#   L4 Risalah    - contemporary practical treatises (tawdih al-masa'il,
+#                   'urwah commentaries ...); cited by work/masalah or issue no.
+#   L5 Portals    - official marja' istifta' archives; cited by site/question id
+#
+# v0.1 status: intentionally EMPTY of entries. The vertical slice (one
+# risalah, end to end) registers its source here as its first step.
+# =============================================================================
+version: 1
+
+layers:
+  - id: L1
+    names: {ar: "القرآن الکریم", fa: "قرآن کریم", en: "Quran"}
+    citation_scheme: "surah:ayah"
+    retrieval_default: true
+    notes: >
+      Attribution only. Tafsir works may NOT be registered under L1; by
+      their nature they belong to L3.
+
+  - id: L2
+    names: {ar: "الکتب الاربعة", fa: "کتب اربعه", en: "Hadith corpus"}
+    citation_scheme: "book:volume:page | book:hadith_no"
+    retrieval_default: true
+    notes: >
+      al-Kafi, Man la yahduruh al-faqih, Tahdhib al-ahkam, al-Istibsar,
+      plus Nahj al-Balagha. Sanad text is display-only; retrieval keys use
+      the normalized form (binding rule 3).
+
+  - id: L3
+    names: {ar: "الفقه المتقدم", fa: "فقه متقدم", en: "Classical fiqh"}
+    citation_scheme: "work:volume:page"
+    retrieval_default: true
+    notes: >
+      Pre-modern juristic works through the Qajar-era jawami' al-kalim.
+      Edition locking is mandatory per entry: page locators are
+      meaningless without the edition they refer to.
+
+  - id: L4
+    names: {ar: "الرسائل العملیة", fa: "رساله‌های عملیه", en: "Practical treatises"}
+    citation_scheme: "work:masalah | work:issue_no"
+    retrieval_default: true
+    notes: >
+      Post-1900 risalahs and 'urwah commentaries, including modern
+      istifta' collections in book form. The v0.1 vertical slice draws
+      its single source from this layer.
+
+  - id: L5
+    names: {fa: "پایگاه‌های مراجع", en: "Marja' portals"}
+    citation_scheme: "site:question_id"
+    retrieval_default: false
+    notes: >
+      Official istifta' archives of living maraji'. Non-archival: opt-in
+      at query time, never silently mixed into corpus answers.
+
+entries: []
+# Entry schema (enforced by ingestion; example shape for the first entry):
+#
+# entries:
+#   - source_id: risalah.<slug>            # unique, stable
+#     layer: L4                            # one of the layer ids above
+#     title:
+#       fa: "تحریر الوسیلة"                # display title — never normalized
+#       en: "Tahrir al-Wasilah"
+#     author: "Imam Khomeini"
+#     edition: "vols. 1-2, imprint, year"  # locator-locked edition
+#     language: fa
+#     files:
+#       - {path: corpus/tahrir-wasilah/v1.pdf, format: pdf}
+#     status: registered                    # registered | ingested | indexed
