@@ -1,0 +1,2 @@
+# jurista
+Islamic Jurisprudence Intelligence
