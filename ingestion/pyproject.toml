@@ -24,3 +24,12 @@ include = ["jurista_ingestion*"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Never lint setuptools build artifacts (pip install ./ingestion[dev] writes
+# build/lib/... into this tree; a stale copy must not double-report).
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint.per-file-ignores]
+# jurista_ingestion/__init__.py holds the frozen StructureNode contract
+# (docs/ARCHITECTURE.md decision log); cosmetic lint churn on frozen bytes is
+# out of scope, so suppress only the quoted-annotation rule for this file.
+"jurista_ingestion/__init__.py" = ["UP037"]
