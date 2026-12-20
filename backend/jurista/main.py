@@ -11,12 +11,14 @@ def create_app(
     settings: Settings | None = None,
     *,
     search_service=None,
+    chat_service=None,
 ) -> FastAPI:
-    """Build the app; ``search_service`` (ticket 5) wires real retrieval.
+    """Build the app; ``search_service``/``chat_service`` wire real tickets 5-6.
 
-    Deployments construct :class:`jurista.search.SearchService` from the
-    environment (rule 2) and pass it in; unwired instances keep serving
-    the frozen stub contract on /v1/search.
+    Deployments construct :class:`jurista.search.SearchService` and
+    :class:`jurista.generation.GenerationService` from the environment
+    (rule 2) and pass them in; unwired instances keep serving the frozen
+    stub contracts on /v1/search and /v1/chat.
     """
     settings = settings or Settings()
     app = FastAPI(
@@ -36,6 +38,7 @@ def create_app(
     )
     app.state.settings = settings
     app.state.search_service = search_service
+    app.state.chat_service = chat_service
     app.include_router(health.router)
     app.include_router(retrieval.router)
     app.include_router(chat.router)

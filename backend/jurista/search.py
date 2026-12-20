@@ -26,6 +26,12 @@ Layer filter: a request may restrict layers; **L7 (contemporary) is
 opt-in and defaults OFF** (§4.2 — never silently mixed into corpus
 answers). Invalid layer ids are refused (422), not ignored.
 
+Citation support (ticket 6): each row carries its work slug, so
+:func:`citation_locator` can render the layer's frozen citation scheme
+(L6: ``work:masalah`` — e.g. ``minhaj-al-salihin:116``) and
+:meth:`SearchService.lookup` resolves ``(source_id, locator)`` to the
+verbatim chunk text for the rule-4 gate.
+
 Wiring (rule 1: all core logic backend-side): construct the service with
 the environment's database URL and embedding client and attach it to the
 app — ``app.state.search_service = SearchService(settings.database_url,
@@ -46,7 +52,13 @@ from jurista.citations import LAYERS
 from jurista.indexer import psycopg_url, vector_literal
 from jurista.normalization import keyboard_candidates
 
-__all__ = ["SearchResult", "SearchService", "default_layers", "validate_layers"]
+__all__ = [
+    "SearchResult",
+    "SearchService",
+    "citation_locator",
+    "default_layers",
+    "validate_layers",
+]
 
 _RRF_K = 60  # standard reciprocal-rank-fusion constant (§11.2 step 4)
 _BM25_K1 = 1.5
@@ -69,14 +81,31 @@ def validate_layers(layers: Iterable[str]) -> frozenset[str]:
 
 @dataclass(frozen=True)
 class SearchResult:
-    """One fused hit — everything citation display needs (ticket 5)."""
+    """One fused hit — everything citation display needs (ticket 5/6)."""
 
     chunk_id: str
     source_id: str
     layer: str
+    work_slug: str
     locator: dict
     text: str  # verbatim display text (rule 3)
     score: float
+
+
+def citation_locator(work_slug: str, layer: str, locator: dict) -> str:
+    """Render a chunk's locator in its layer's frozen citation scheme.
+
+    L6 ("work:masalah | work:issue_no"): ``work_slug:masalah`` — e.g.
+    ``minhaj-al-salihin:116``. Other layers' shapes land with their
+    sources; an unrenderable shape is a programming error, not a guess.
+    """
+    masalah = locator.get("masalah") if isinstance(locator, dict) else None
+    if layer in ("L6",) and masalah is not None and work_slug:
+        return f"{work_slug}:{masalah}"
+    raise ValueError(
+        f"cannot render locator {locator!r} in the citation scheme for {layer} "
+        "(work_slug missing or layer shape not supported yet)"
+    )
 
 
 def _token_forms(token: str) -> tuple[str, ...]:
@@ -166,23 +195,37 @@ class SearchService:
     def refresh(self) -> None:
         """Re-read the corpus (call after ``python -m jurista.indexer``)."""
         rows = self._conn.execute(
-            "SELECT chunk_id, source_id, layer, locator, display_text, match_key "
-            "FROM chunks"
+            "SELECT chunk_id, source_id, layer, work_slug, locator, display_text, "
+            "match_key FROM chunks"
         ).fetchall()
         self._corpus = {
             row[0]: {
                 "chunk_id": row[0],
                 "source_id": row[1],
                 "layer": row[2],
-                "locator": row[3],
-                "display_text": row[4],
-                "match_key": row[5],
+                "work_slug": row[3],
+                "locator": row[4],
+                "display_text": row[5],
+                "match_key": row[6],
             }
             for row in rows
         }
         self._bm25 = _BM25(
             {cid: row["match_key"].split() for cid, row in self._corpus.items()}
         )
+
+    def lookup(self, source_id: str, locator: str) -> str | None:
+        """Rule-4 gate seam: (source_id, citation locator) -> verbatim chunk text."""
+        for row in self._corpus.values():
+            if row["source_id"] != source_id:
+                continue
+            try:
+                rendered = citation_locator(row["work_slug"], row["layer"], row["locator"])
+            except ValueError:
+                continue
+            if rendered == locator:
+                return row["display_text"]
+        return None
 
     def _dense(self, match_key: str, allowed: frozenset[str], top_k: int) -> list[str]:
         vector = self._embedder.embed([match_key])[0]
@@ -221,6 +264,7 @@ class SearchService:
                 chunk_id=cid,
                 source_id=self._corpus[cid]["source_id"],
                 layer=self._corpus[cid]["layer"],
+                work_slug=self._corpus[cid]["work_slug"],
                 locator=self._corpus[cid]["locator"],
                 text=self._corpus[cid]["display_text"],
                 score=round(score, 6),
