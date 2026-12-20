@@ -228,6 +228,8 @@ def test_happy_path_verbatim_citations_allowed(corpus_ready) -> None:
     assert citation["citation_id"] == "S1"
     assert citation["source_id"] == "risalah.sistani.minhaj.1445"
     assert citation["layer"] == "L6"
+    # ticket 7: citations carry the registry's verbatim display title
+    assert citation["title"] == "منهاج الصالحين ـ الجزء الأول"
     assert re.match(r"^minhaj-al-salihin:\d+$", citation["locator"])
     assert citation["snippet"]  # verbatim quote that survived the gate
     assert "not a mufti" in out["disclaimer"].lower()

@@ -157,7 +157,20 @@ class GenerationService:
         self._search = search_service
         self._client = chat_client
         self._settings = settings
-        self._registered = load_registry(registry_path).source_ids
+        registry = load_registry(registry_path)
+        self._registered = registry.source_ids
+        # Ticket 7: citations carry the work's DISPLAY title (registry, rule 3 —
+        # verbatim; never normalized). Arabic first (the corpus language), then
+        # the other registered display strings, then the bare source id.
+        self._titles: dict[str, str] = {}
+        for source in registry.sources:
+            display = source.source_id
+            for key in ("ar", "fa", "en"):
+                value = source.title.get(key)
+                if isinstance(value, str) and value.strip():
+                    display = value.strip()
+                    break
+            self._titles[source.source_id] = display
 
     def chat(
         self,
@@ -226,6 +239,7 @@ class GenerationService:
                     "citation_id": c.citation_id,
                     "source_id": c.source_id,
                     "layer": c.layer,
+                    "title": self._titles.get(c.source_id, ""),
                     "locator": c.locator,
                     "snippet": c.snippet,
                 }
