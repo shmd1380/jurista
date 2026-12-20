@@ -90,7 +90,7 @@ Implications: the retrieval layer must handle mixed fa/ar queries and Arabic/Per
 | Layer | Works |
 |---|---|
 | **Core hadith** | The Four Books — al-Kafi (al-Kulayni), Man la Yahduruhu al-Faqih (al-Saduq), Tahdhib al-Ahkam (al-Tusi), al-Istibsar (al-Tusi) — plus Wasa'il al-Shia and its Mustadrak |
-| **Wider Imami** | Bihar al-anwar, Nahj al-Balagha, Al-Sahifa al-Sajjadiyya, Al-Wafi |
+| **Wider Imami** | Bihar al-Anwar, Nahj al-Balagha, Al-Sahifa al-Sajjadiyya, Al-Wafi |
 | **Lexical dictionaries** | Lisan al-Arab (Ibn Manzur, d. 711 AH), Taj al-'Arus min Jawahir al-Qamus (al-Zabidi) — the lexical-root anchor for the analytical dictionary |
 | **Rijal (narrator evaluation)** | Rijal al-Tusi, Rijal al-Najashi, Mu'jam Rijal al-Hadith (al-Khoei), and comparable works |
 | **Usul (methodology)** | Fara'id al-Usul (al-Murtada al-Ansari, d. 1281 AH), Mabadi al-Wusul (al-Allamah al-Hilli), Risalat al-Dirasat (al-Tabataba'i), and comparable works |
