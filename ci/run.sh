@@ -11,11 +11,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Failure visibility: tee the whole run into a log and, on failure, surface
-# the tail as check-run annotations (##[error] lines land in the Checks tab,
-# readable without admin log access). Success changes nothing visible.
+# the tail as a SINGLE-LINE check-run annotation (##[error]; multiline
+# annotation messages get truncated by the API, so newlines become '~').
+# Success changes nothing visible.
 LOG="${CI_RUN_LOG:-/tmp/jurista-ci.log}"
 exec > >(tee "$LOG") 2>&1
-trap 'rc=$?; if [ $rc -ne 0 ]; then printf "##[error]ci/run.sh exit %s — tail:\n%s\n" "$rc" "$(tail -n 30 "$LOG")"; fi' EXIT
+trap 'rc=$?; if [ $rc -ne 0 ]; then printf "##[error]ci/run.sh exit %s | %s\n" "$rc" "$(tail -n 30 "$LOG" | tr "\n" "~" | cut -c1-3500)"; fi' EXIT
 
 echo "==> Python $(python3 --version)"
 
