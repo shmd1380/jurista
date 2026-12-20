@@ -28,4 +28,7 @@ echo "==> backend tests"
 echo "==> ingestion tests"
 (cd ingestion && python3 -m pytest tests -q)
 
-echo "==> OK: lint clean, all tests passing"
+echo "==> golden eval (harness v0.1, issue #8)"
+(cd backend && python3 -m jurista.evals.run_eval --golden evals/golden.yaml >/dev/null)
+
+echo "==> OK: lint clean, all tests passing, golden eval green"

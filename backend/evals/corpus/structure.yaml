@@ -1,0 +1,93 @@
+schema: jurista.corpus-fixture.v1
+source:
+  source_id: risalah.sistani.minhaj.1445
+  layer: L6
+  work_slug: minhaj-al-salihin
+  title: منهاج الصالحين ـ الجزء الأول
+  author_death_h: living — contemporary author (b. 1349 h / 1930 ce); no death date
+  edition:
+    print_pin: الطبعة المصححة 1445 هـ
+    publisher: مكتب سماحة المرجع الديني الأعلى السيد علي الحسيني السيستاني
+    hadith_numbering: 'n/a (L6: work:masalah)'
+  provenance:
+    digitized_from: sistani.org — منهاج الصالحين ـ الجزء الأول (الطبعة المصححة 1445 هـ.)
+    chapter_urls:
+    - https://www.sistani.org/arabic/book/23720/3613/
+    - https://www.sistani.org/arabic/book/23720/4782/
+    - https://www.sistani.org/arabic/book/23720/3614/
+    - https://www.sistani.org/arabic/book/23720/3615/
+    - https://www.sistani.org/arabic/book/23720/3616/
+    - https://www.sistani.org/arabic/book/23720/3617/
+    - https://www.sistani.org/arabic/book/23720/3618/
+    - https://www.sistani.org/arabic/book/23720/3619/
+    - https://www.sistani.org/arabic/book/23720/3620/
+    accessed: '2026-12-20'
+    license: UNVERIFIED — open item O-2 pending; eval fixture only (quotation-scale), NOT approved for full-text ingestion or redistribution
+    extraction_rule: HTML text nodes, whitespace-collapsed; mas'alah bodies split across page boundaries excluded (102, 128, 156, 159, 161); continuation fragments excluded
+  canonical_text_file: minhaj-wudu-canonical.txt
+  canonical_text_sha256: sha256:81e4e6da3585526b3c04bad2f6099fbb0669b1780429be58c24685db47ab8d40
+  masalah_count: 95
+  excluded_split_masalahs:
+  - 102
+  - 128
+  - 156
+  - 159
+  - 161
+fixture_status: 'eval fixture — registry entry lands with ticket #1 (this provenance block is drafted to be lifted into sources/registry.yaml)'
+structure:
+  kind: work
+  title: منهاج الصالحين ـ الجزء الأول (الطبعة المصححة 1445 هـ.)
+  locator:
+    work: minhaj-al-salihin
+  kitab:
+    kind: kitab
+    title: كتاب الطهارة
+    locator:
+      kitab: kitab-al-tahara
+  mabhath:
+    kind: mabhath
+    title: المبحث الثالث الوضوء
+    locator:
+      mabhath: mabhath-al-wudu
+    text: 'المبحث الثالث الوضوء وفيه فصول:'
+  fasls:
+  - title: 'الفصل الأوّل: أجزاء الوضوء'
+    locator: fasl-1
+    first_masalah: 69
+    last_masalah: 101
+    count: 33
+  - title: 'الفصل الثاني: أحكام الجبائر'
+    locator: fasl-2
+    first_masalah: 103
+    last_masalah: 127
+    count: 25
+  - title: 'الفصل الثالث: شرائط الوضوء'
+    locator: fasl-3
+    first_masalah: 129
+    last_masalah: 142
+    count: 14
+  - title: 'الفصل الرابع: أحكام الخلل'
+    locator: fasl-4
+    first_masalah: 143
+    last_masalah: 155
+    count: 13
+  - title: 'الفصل الخامس: نواقض الوضوء'
+    locator: fasl-5
+    first_masalah: 157
+    last_masalah: 158
+    count: 2
+  - title: 'الفصل السادس: حكم دائم الحدث'
+    locator: fasl-6
+    first_masalah: 160
+    last_masalah: 160
+    count: 1
+  - title: 'الفصل السابع: غايات الوضوء'
+    locator: fasl-7
+    first_masalah: 162
+    last_masalah: 167
+    count: 6
+  - title: 'الفصل الثامن: مستحبّات الوضوء ومكروهاته'
+    locator: fasl-8
+    first_masalah: 168
+    last_masalah: 168
+    count: 1
