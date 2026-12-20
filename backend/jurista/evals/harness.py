@@ -16,9 +16,11 @@ landed yet:
                  (``jurista_ingestion.chunker``) from the fixture corpus.
 
 Corpus: a quotation-scale fixture of the vertical-slice risalah
-(منهاج الصالحين, mabhath al-wudu) with full provenance; the registry entry
-itself lands with ticket #1. The fixture self-registers its source id for
-gate validation until then.
+(منهاج الصالحين, mabhath al-wudu) with full provenance, registered in
+sources/registry.yaml (ticket #1). The eval CLI validates the fixture
+against the registry — registered source id + checksum pin (rule 5, §15
+risk 6) — and passes the registered ids to the gate. Direct harness use
+(tests) may omit the registry and falls back to fixture self-registration.
 
 Binding rules honored here:
 * rule 3 — normalization and match keys are matching-only; display text in
@@ -49,6 +51,8 @@ from jurista.normalization import normalize_for_matching
 if TYPE_CHECKING:
     from jurista_ingestion import StructureNode
     from jurista_ingestion.chunker import Chunk
+
+    from jurista.evals.registry import Registry
 
 __all__ = [
     "BaselineRetriever",
@@ -165,12 +169,14 @@ class EvalReport:
     pairs: tuple[dict, ...]
     negatives: tuple[dict, ...]
     gates: dict
+    registry_sha256: str | None = None  # set when the eval ran against the registry
 
     def to_json(self) -> str:
         payload = {
             "schema": "jurista.eval-report.v1",
             "golden_sha256": self.golden_sha256,
             "corpus_fixture_sha256": self.corpus_fixture_sha256,
+            "registry_sha256": self.registry_sha256,
             "source_id": self.source_id,
             "retriever": self.retriever,
             "totals": self.totals,
@@ -452,11 +458,18 @@ def compose_draft(pair: GoldenPair) -> tuple[str, list[Citation]]:
 # --- stage 3 + report ------------------------------------------------------------------
 
 
-def evaluate(golden: GoldenSet, fixture: Fixture) -> EvalReport:
+def evaluate(golden: GoldenSet, fixture: Fixture, registry: Registry | None = None) -> EvalReport:
     if golden.source_id != fixture.source_id:
         raise ValueError("golden set and fixture reference different sources")
     retriever = BaselineRetriever(fixture, top_k=golden.top_k)
-    registered = frozenset({fixture.source_id})
+    if registry is not None:
+        registered = registry.source_ids
+        registry_sha256: str | None = registry.sha256
+    else:
+        # Direct harness use (tests): the fixture self-registers its source id.
+        # The eval CLI (ci/run.sh) always passes the real registry (issue #1).
+        registered = frozenset({fixture.source_id})
+        registry_sha256 = None
 
     def lookup(source_id: str, locator: str) -> str | None:
         if source_id != fixture.source_id:
@@ -582,4 +595,5 @@ def evaluate(golden: GoldenSet, fixture: Fixture) -> EvalReport:
         pairs=tuple(pair_rows),
         negatives=tuple(negative_rows),
         gates=gates,
+        registry_sha256=registry_sha256,
     )

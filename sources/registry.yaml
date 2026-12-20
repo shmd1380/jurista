@@ -7,9 +7,10 @@
 # (decision D-09); if the two drift, ARCHITECTURE.md wins and this file is
 # corrected.
 #
-# v0.1 status: schema + layers only; `entries` is intentionally EMPTY. The
-# vertical slice (one risalah, end to end) registers its source here as its
-# first step; see the v0.1 issues.
+# v0.1 status: the vertical-slice risalah is registered as the first entry
+# (ticket #1). Open item O-2 (license review of each digitization source)
+# still gates any ingestion batch (§15 risk 2); license status is recorded
+# verbatim, never assumed.
 # =============================================================================
 version: 1
 
@@ -112,4 +113,44 @@ layers:
 #     files: [{path: "sources/<slug>/text.txt", format: "txt"}]
 #     status: registered
 # -----------------------------------------------------------------------------
-entries: []
+entries:
+  # ---------------------------------------------------------------------------
+  # Vertical-slice risalah — ticket #1 (ARCHITECTURE.md §4.3 contract).
+  # The canonical text is the sha-pinned eval fixture corpus: one copy only
+  # (backend/evals/corpus/minhaj-wudu-canonical.txt) so nothing can drift
+  # between the registry pin and the eval corpus. Parsing (ticket #2) reads
+  # the source through this entry. License review (open item O-2) still
+  # gates any ingestion batch (§15 risk 2); the status below is honest
+  # until the owner's review lands.
+  # ---------------------------------------------------------------------------
+  - source_id: "risalah.sistani.minhaj.1445"
+    layer: L6
+    title:
+      ar: "منهاج الصالحين ـ الجزء الأول"
+      en: "Minhaj al-Salihin — Part 1"
+    author_death_h: "living — contemporary author (b. 1349 h / 1930 ce); no death date"
+    edition:
+      print_pin: "الطبعة المصححة 1445 هـ"
+      publisher: "مكتب سماحة المرجع الديني الأعلى السيد علي الحسيني السيستاني"
+      year: "1445 هـ"
+      hadith_numbering: "n/a (L6: work:masalah)"
+    provenance:
+      digitized_from: "sistani.org — منهاج الصالحين ـ الجزء الأول (الطبعة المصححة 1445 هـ.)"
+      chapter_urls:
+        - "https://www.sistani.org/arabic/book/23720/3613/"
+        - "https://www.sistani.org/arabic/book/23720/4782/"
+        - "https://www.sistani.org/arabic/book/23720/3614/"
+        - "https://www.sistani.org/arabic/book/23720/3615/"
+        - "https://www.sistani.org/arabic/book/23720/3616/"
+        - "https://www.sistani.org/arabic/book/23720/3617/"
+        - "https://www.sistani.org/arabic/book/23720/3618/"
+        - "https://www.sistani.org/arabic/book/23720/3619/"
+        - "https://www.sistani.org/arabic/book/23720/3620/"
+      accessed: "2026-12-20"
+      license: "UNVERIFIED — open item O-2 pending; quotation-scale eval fixture only, NOT approved for full-text ingestion or redistribution"
+      extraction_rule: "HTML text nodes, whitespace-collapsed; mas'alah bodies split across page boundaries excluded (102, 128, 156, 159, 161); continuation fragments excluded"
+    checksum: "sha256:81e4e6da3585526b3c04bad2f6099fbb0669b1780429be58c24685db47ab8d40"
+    files:
+      - path: "backend/evals/corpus/minhaj-wudu-canonical.txt"
+        format: "txt"
+    status: registered
