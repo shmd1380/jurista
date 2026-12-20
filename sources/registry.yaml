@@ -217,3 +217,43 @@ entries:
       - path: "backend/evals/corpus/rawda-tahara-wudu-canonical.txt"
         format: "txt"
     status: registered
+
+  # -------------------------------------------------------------------------
+  # Cross-check edition — ticket #25. The Majma' al-Fikr al-Islami rendering
+  # (الطبعة الحديثة) of the SAME work registered by ticket #23, captured at
+  # quotation scale from ghbook.ir to evidence the first fixture's fidelity
+  # (owner directive 2026-12-21: compare the ablution chapter across both
+  # sites). One canonical text per entry (v0.1 contract); its own edition
+  # pin, its own checksum. License review (open item O-2) still gates any
+  # ingestion batch (§15 risk 2); the status below is honest until the
+  # owner's review lands.
+  # -------------------------------------------------------------------------
+  - source_id: "fiqh.shahid-thani.rawda-bahiyya.majma-1424"
+    layer: L8
+    title:
+      ar: "الروضة البهية في شرح اللمعة الدمشقية"
+      en: "Al-Rawdha al-Bahiyya fi Sharh al-Lum'a al-Dimashqiyya (Majma' al-Fikr al-Islami rendering — cross-check edition)"
+    author_death_h: "965 هـ (1558 ce) per most biographical sources; both digitization catalogs record ٩٦٦ هـ / 966ق — verbatim discrepancy carried until owner review"
+    edition:
+      print_pin: "الطبعة الحديثة؛ قم: مجمع الفکر الاسلامی؛ 1424ق = 1382؛ فروست مجمع الفکر الاسلامی 40-43؛ شابک (دوره) 964-5662-44-3"
+      publisher: "مجمع الفکر الاسلامی، قم — per the ghbook catalog page (صفحه شناسنامه); owner verification against the print pending"
+      year: "1424ق = 1382"
+      hadith_numbering: "n/a (L8 classical sharh: work:volume:page)"
+    provenance:
+      digitized_from: "ghbook.ir (کتابخانه دیجیتال بازار کتاب قائمیه) — الروضه البهيه في شرح اللمعه الدمشقيه (الطبعه الحديثه)، book_id 6725"
+      page_urls:
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=DA00F1AB01&page=75&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=1BFB307852&page=76&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=55804D06DB&page=77&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=E86946451D&page=78&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=5C8296C36F&page=79&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=514E78AE58&page=80&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=4CD8FCF7C6&page=81&Itemid=218&tmpl=component"
+      accessed: "2026-12-21"
+      license: "UNVERIFIED — owner reports the publisher (Majma' al-Fikr al-Islami) authorizes free digital distribution through ghbook (the Qa'emiyeh Book Market); the site's HTML/PDF downloads for this book were removed at the publisher's request (reader + apk/ghb/ghm/jar remain); formal O-2 review pending; quotation-scale cross-check fixture only, NOT approved for full-text ingestion or redistribution"
+      extraction_rule: "ghbook reader HTML rendering — content_paragraph/content_text page flow per reader page; footnote bodies (div.content_note) and footnote anchors (a.content_notelink) removed; headings rendered as «اشارة» (TOC pointers) removed; «ص :N» page-marker paragraphs removed (the page number is recorded per unit in unit_pages — the embedded markers confirm reader page = printed page of this edition in the captured run); digital p75 trimmed to the h5 fasl heading الفصل «الأوّل» «فی الوضوء» (the pre-fasl tail of the المطهّرات section excluded); digital p81 trimmed at the h6 heading [الشک فی الطهارة] (out of scope); matn phrases kept exactly where the rendering wraps them in «...» guillemets — phrase-level matn/sharh refinement awaits the owner's print pass"
+    checksum: "sha256:574af9db7b53cbffff9bbd9597c8ca82d33c6a029ee67259c981b7f9506e0402"
+    files:
+      - path: "backend/evals/corpus/rawda-wudu-majma-crosscheck-canonical.txt"
+        format: "txt"
+    status: registered
