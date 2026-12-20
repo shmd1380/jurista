@@ -85,7 +85,7 @@ Implications: the retrieval layer must handle mixed fa/ar queries and Arabic/Per
 
 ## 4. Knowledge corpus
 
-### 4.1 Source layers (all five are in scope)
+### 4.1 Source layers (all are in scope)
 
 | Layer | Works |
 |---|---|
@@ -94,8 +94,9 @@ Implications: the retrieval layer must handle mixed fa/ar queries and Arabic/Per
 | **Lexical dictionaries** | Lisan al-Arab (Ibn Manzur, d. 711 AH), Taj al-'Arus min Jawahir al-Qamus (al-Zabidi) — the lexical-root anchor for the analytical dictionary |
 | **Rijal (narrator evaluation)** | Rijal al-Tusi, Rijal al-Najashi, Mu'jam Rijal al-Hadith (al-Khoei), and comparable works |
 | **Usul (methodology)** | Mabadi al-Wusul (al-Allamah al-Hilli), Risalat al-Dirasat (al-Tabataba'i), and comparable works |
+| **Classical fiqh (mutun & shuruh)** | Al-Rawdha al-Bahiyya fi Sharh al-Lum'a al-Dimashqiyya (al-Shahid al-Thani, d. 965 AH); comparable classical manuals and commentaries |
 
-Additional sources beyond these five layers are expected. The source registry (Section 4.3) is therefore built as extensible metadata: adding a new source must never require a schema change.
+Additional sources beyond these layers are expected. The source registry (Section 4.3) is therefore built as extensible metadata: adding a new source must never require a schema change. The classical-fiqh layer was added by owner directive (2026-12-20, decision D-19): it grounds the ikhtilaf analysis (Section 5.2 names Shahid Thani) and the dictionary's juristic definitions in the classical school, and its matn/sharh interleaving is a first-class structural feature of the parser.
 
 ### 4.2 Modern and contemporary material
 
@@ -388,6 +389,7 @@ Chronological record of every material decision, including superseded ones. **St
 | D-16 | Models: Jais 3 (Arabic primary) + Qwen3-8B (trilingual interface) behind OpenAI-compatible contract; candidates measured on the harness before promotion | Final |
 | D-17 | Evaluation: gold set with jurist validators as authority; circularity rule; CI regression from day one | Final |
 | D-18 | Fully local (E3) ships in the "Beyond" phase as another edition, not a migration | Final |
+| D-19 | Classical fiqh layer (L8): mutun & shuruh of fiqh al-istidlali added to the corpus scope (owner directive 2026-12-20); first work al-Rawdha al-Bahiyya (Sharh al-Lum'a) — Kitab al-Tahara wudu section as a quotation-scale fixture with a matn/sharh-aware parser | Final |
 
 ---
 

@@ -1,0 +1,92 @@
+schema: jurista.corpus-fixture.v1
+source:
+  source_id: fiqh.shahid-thani.rawda-bahiyya
+  layer: L8
+  work_slug: al-rawda-al-bahiyya
+  title: الروضة البهية في شرح اللمعة الدمشقية
+  author_death_h: 965 هـ (1558 ce) per most biographical sources; the digitization catalog records ٩٦٦ هـ — verbatim discrepancy carried until owner review
+  edition:
+    print_pin: تحقيق السيد محمد كلانتر؛ الطبعة الأولى-الثانية؛ سنة الطبع ١٣٨٦-١٣٩٨ هـ
+    publisher: جامعة النجف الدينية، النجف — per library catalog records; the digitization catalog leaves the publisher blank (owner verification pending)
+    year: ١٣٨٦-١٣٩٨ هـ
+    hadith_numbering: 'n/a (L8 classical sharh: work:volume:page)'
+  provenance:
+    digitized_from: lib.eshia.ir — الروضة البهية في شرح اللمعة الدمشقية، ج 1 (book 10102)
+    page_urls:
+    - https://lib.eshia.ir/10102/1/317
+    - https://lib.eshia.ir/10102/1/318
+    - https://lib.eshia.ir/10102/1/320
+    - https://lib.eshia.ir/10102/1/321
+    - https://lib.eshia.ir/10102/1/322
+    - https://lib.eshia.ir/10102/1/323
+    - https://lib.eshia.ir/10102/1/324
+    - https://lib.eshia.ir/10102/1/325
+    - https://lib.eshia.ir/10102/1/326
+    - https://lib.eshia.ir/10102/1/327
+    - https://lib.eshia.ir/10102/1/328
+    accessed: '2026-12-20'
+    license: UNVERIFIED — open item O-2 pending; quotation-scale eval fixture only, NOT approved for full-text ingestion or redistribution
+    extraction_rule: "eshia HTML rendering — div.text page flow per page, footnote anchors and the div.explanation apparatus removed, HTML whitespace collapsed; matn phrases kept exactly where the rendering parenthesizes them; digital page 319 of the run excluded (digitization anomaly: Ramadan-kaffarah text inside the Tahara run); the p317 head fragment continuing the uncaptured p316 trimmed; other page-boundary sentence continuations kept verbatim (their neighbors are captured); matn attribution cross-checked against the Lum'a rendering (eshia book 10034) — phrase-level matn/sharh refinement awaits the owner's print pass"
+  canonical_text_file: rawda-tahara-wudu-canonical.txt
+  canonical_text_sha256: sha256:0d36bc96bfd7640ea6ac0050de8da80657fdfb53edda433404f2aedfb2d6363b
+  unit_count: 11
+  unit_format: 'N<TAB>kind<TAB>body — kind in {matn, sharh, nass}; this fixture uses nass (verbatim page-flow units)'
+  excluded_pages:
+  - 319
+fixture_status: 'eval fixture — registered in sources/registry.yaml as fiqh.shahid-thani.rawda-bahiyya (ticket #23); the registry entry is authoritative going forward, this block remains the fixture''s own provenance record'
+structure:
+  kind: work
+  title: الروضة البهية في شرح اللمعة الدمشقية — ج ١ (تحقيق السيد محمد كلانتر)
+  locator:
+    work: al-rawda-al-bahiyya
+  kitab:
+    kind: kitab
+    title: كتاب الطهارة
+    locator:
+      kitab: kitab-al-tahara
+  babs:
+  - kind: bab
+    title: الوضوء وموجباته
+    locator: bab-al-wudu-mawjibat
+    first_unit: 1
+    last_unit: 2
+    count: 2
+    unit_pages: {'1': '317', '2': '318'}
+    toc_pages: 317-318
+  - kind: bab
+    title: واجبات الوضوء
+    locator: bab-wajibat-al-wudu
+    first_unit: 3
+    last_unit: 5
+    count: 3
+    unit_pages: {'3': '320', '4': '321', '5': '322'}
+    toc_pages: 320-322
+  - kind: bab
+    title: كيفية التوضأ
+    locator: bab-kayfiyyat-al-wudu
+    first_unit: 6
+    last_unit: 7
+    count: 2
+    unit_pages: {'6': '323', '7': '324'}
+    toc_pages: 323-324
+  - kind: bab
+    title: في أفعال الوضوء
+    locator: bab-afal-al-wudu
+    first_unit: 8
+    last_unit: 9
+    count: 2
+    unit_pages: {'8': '325', '9': '326'}
+    toc_pages: 325-326
+  - kind: bab
+    title: سنن الوضوء
+    locator: bab-sunan-al-wudu
+    first_unit: 10
+    last_unit: 11
+    count: 2
+    unit_pages: {'10': '327', '11': '328'}
+    toc_pages: 327-328
+  notes: >-
+    Bab boundaries follow the printed volume's own فهرست (TOC) pages. Some
+    pages straddle sections (e.g. p320 carries the tail of the mawjibat
+    discussion and the head of the wajibat discussion), so the split follows
+    the printed TOC pages and is refined when the owner pins the print.
