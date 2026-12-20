@@ -93,7 +93,7 @@ Implications: the retrieval layer must handle mixed fa/ar queries and Arabic/Per
 | **Wider Imami** | Bihar al-Anwar, Nahj al-Balagha, Al-Sahifa al-Sajjadiyya, Al-Wafi |
 | **Lexical dictionaries** | Lisan al-Arab (Ibn Manzur, d. 711 AH), Taj al-'Arus min Jawahir al-Qamus (al-Zabidi) — the lexical-root anchor for the analytical dictionary |
 | **Rijal (narrator evaluation)** | Rijal al-Tusi, Rijal al-Najashi, Mu'jam Rijal al-Hadith (al-Khoei), and comparable works |
-| **Usul (methodology)** | Mabadi al-Wusul (al-Allamah al-Hilli), Risalat al-Dirasat (al-Tabataba'i), and comparable works |
+| **Usul (methodology)** | Fara'id al-Usul (al-Murtada al-Ansari, d. 1281 AH), Mabadi al-Wusul (al-Allamah al-Hilli), Risalat al-Dirasat (al-Tabataba'i), and comparable works |
 | **Classical fiqh (mutun & shuruh)** | Al-Rawdha al-Bahiyya fi Sharh al-Lum'a al-Dimashqiyya (al-Shahid al-Thani, d. 965 AH); comparable classical manuals and commentaries |
 
 Additional sources beyond these layers are expected. The source registry (Section 4.3) is therefore built as extensible metadata: adding a new source must never require a schema change. The classical-fiqh layer was added by owner directive (2026-12-20, decision D-19): it grounds the ikhtilaf analysis (Section 5.2 names Shahid Thani) and the dictionary's juristic definitions in the classical school, and its matn/sharh interleaving is a first-class structural feature of the parser.

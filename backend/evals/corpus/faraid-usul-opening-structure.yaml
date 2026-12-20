@@ -1,0 +1,67 @@
+schema: jurista.corpus-fixture.v1
+source:
+  source_id: usul.ansari.faraid-al-usul.majma-1419
+  layer: L5
+  work_slug: faraid-al-usul-majma-1419
+  title: فرائد الأصول
+  author_death_h: "1281 هـ (1864 ce) — ghbook catalog: انصاری، مرتضی بن محمدامین، 1214-1281ق"
+  edition:
+    print_pin: "اعداد لجنه تحقیق تراث الشیخ الاعظم؛ قم: مجمع الفکر الاسلامی؛ 1419ق = 1377؛ 4 جلد؛ فروست مجمع الفکر الاسلامی 24-27؛ شابک ج1 964-5662-02-8"
+    publisher: "مجمع الفکر الاسلامی، قم — per the ghbook catalog page (صفحه شناسنامه); owner verification against the print pending"
+    year: 1419ق = 1377
+    hadith_numbering: 'n/a (L5 usul: work:volume:page)'
+  provenance:
+    digitized_from: "ghbook.ir (کتابخانه دیجیتال بازار کتاب قائمیه) — فرائد الاصول (کلی، 4 جلد)، book_id 12191"
+    page_urls:
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=36D7D5AF51&page=25&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=B195EAE033&page=26&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=BE678648F8&page=27&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=78EC8D85F6&page=28&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=DB06D35ED8&page=29&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=53EE769AA3&page=30&Itemid=218&tmpl=component"
+    accessed: '2026-12-21'
+    license: "UNVERIFIED — owner reports the Qa'emiyeh Book Market (ghbook.ir) publishes with publisher permission for free digital distribution (PDF/HTML/EPUB downloads offered for this book); formal O-2 review pending; quotation-scale eval fixture only, NOT approved for full-text ingestion or redistribution"
+    extraction_rule: "ghbook reader HTML rendering — content_paragraph/content_text page flow per reader page; footnote bodies (div.content_note) and anchors (a.content_notelink) removed; «اشارة»/«اشاره» pointer headings removed; «ص :N» marker paragraphs removed (reader page = printed page in the captured run per the embedded markers); reader pages 25-30 captured (التمهید + المقصد الأوّل فی القطع); the run starts at the work's own opening — no trims; the rendering's outline headings kept verbatim (h3/h4 heading titles also appear inline in the flow — the committee edition's own analytic-outline style); scanned page images exist only for reader pages 1-4 (BookScanned/12200/12191/N_1_1.jpg) — digitized-text↔print matching awaits the owner"
+  canonical_text_file: faraid-usul-opening-canonical.txt
+  canonical_text_sha256: sha256:3a2daefd899f574c3529c2993937c6133dbc03139e81e8870761767a18e06565
+  unit_count: 6
+  unit_format: 'N<TAB>kind<TAB>body — kind in {matn, sharh, nass}; this fixture uses nass (verbatim page-flow units)'
+  blank_pages:
+  - 28
+fixture_status: 'eval fixture — registered in sources/registry.yaml as usul.ansari.faraid-al-usul.majma-1419 (ticket #26); the registry entry is authoritative going forward, this block remains the fixture''s own provenance record'
+structure:
+  kind: work
+  title: فرائد الأصول — ج ۱ (لجنه تحقیق تراث الشیخ الاعظم، مجمع الفکر الاسلامی)
+  locator:
+    work: faraid-al-usul
+  kitab:
+    kind: kitab
+    title: القطع و الظن
+    locator:
+      kitab: kitab-al-qat-wa-zann
+  babs:
+  - kind: bab
+    title: التمهید
+    locator: tamhid
+    first_unit: 1
+    last_unit: 2
+    count: 2
+    unit_pages: {'1': '25', '2': '26'}
+    toc_pages: 25-26
+  - kind: bab
+    title: 'المقصد الأوّل: فی القطع'
+    locator: maqsad-al-awwal-fi-al-qat
+    first_unit: 3
+    last_unit: 6
+    count: 4
+    unit_pages: {'3': '27', '4': '28', '5': '29', '6': '30'}
+    toc_pages: 27-30
+  notes: >-
+    Bab boundaries follow the rendering's own h3/h4 headings and the book's
+    TOC (مندرجات: ج1 القطع و الظن). p27 is the section-heading page (unit 3 is
+    the bare heading المقصد الأوّل فی القطع) and p28 is its blank verso (unit
+    4 carries an empty body — the print's own pagination, kept verbatim).
+    وجوب متابعة القطع / إطلاق الحجّة علی القطع / انقسام القطع إلی طریقی و
+    موضوعی are h4 outline headings inside units 5-6. The work is a
+    single-voice matn (no matn/sharh interleaving), so all units are nass —
+    the sharh parser's page-flow path carries it unchanged.
