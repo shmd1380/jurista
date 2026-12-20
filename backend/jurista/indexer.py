@@ -23,6 +23,10 @@ normalize → embed → store, keyed on the chunker's deterministic chunk_id:
   chunker) — re-indexing overwrites in place, never duplicates. Each row
   stamps the ``model_name`` that produced its vector, so a model swap is
   observable in the data.
+- **work_slug (ticket 6)**: each row carries the work slug from the
+  source's structure record, so citations can be built in the layer's
+  frozen scheme (L6: ``work:masalah`` — e.g. ``minhaj-al-salihin:116``)
+  and the citation gate can resolve chunk text by (source_id, locator).
 
 Re-index command (acceptance: "swapping MODEL_NAME re-embeds without code
 edits")::
@@ -90,6 +94,7 @@ CREATE TABLE IF NOT EXISTS chunks (
     chunk_id     text PRIMARY KEY,
     source_id    text NOT NULL,
     layer        text NOT NULL,
+    work_slug    text NOT NULL DEFAULT '',
     locator      jsonb NOT NULL,
     display_text text NOT NULL,
     match_key    text NOT NULL,
@@ -100,11 +105,12 @@ CREATE TABLE IF NOT EXISTS chunks (
 
 _UPSERT = """
 INSERT INTO chunks
-    (chunk_id, source_id, layer, locator, display_text, match_key, model_name, vector)
-VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+    (chunk_id, source_id, layer, work_slug, locator, display_text, match_key, model_name, vector)
+VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
 ON CONFLICT (chunk_id) DO UPDATE SET
     source_id = EXCLUDED.source_id,
     layer = EXCLUDED.layer,
+    work_slug = EXCLUDED.work_slug,
     locator = EXCLUDED.locator,
     display_text = EXCLUDED.display_text,
     match_key = EXCLUDED.match_key,
@@ -133,9 +139,16 @@ def vector_literal(vector: Sequence[float]) -> str:
 
 
 def ensure_schema(conn: psycopg.Connection) -> None:
-    """Create the extension + chunks table if absent (idempotent)."""
+    """Create the extension + chunks table if absent (idempotent).
+
+    The ALTER covers tables created before ticket 6: work_slug lands as a
+    nullable-free column with an empty default; re-indexing stamps it.
+    """
     conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
     conn.execute(_SCHEMA)
+    conn.execute(
+        "ALTER TABLE chunks ADD COLUMN IF NOT EXISTS work_slug text NOT NULL DEFAULT ''"
+    )
     conn.commit()
 
 
@@ -144,6 +157,7 @@ def build_records(
     layer: str,
     model_name: str,
     vectors: Sequence[Sequence[float]],
+    work_slug: str = "",
 ) -> list[dict]:
     """Chunk rows for the store: verbatim display text + matching-only key.
 
@@ -161,6 +175,7 @@ def build_records(
                 "chunk_id": chunk.chunk_id,
                 "source_id": chunk.source_id,
                 "layer": layer,
+                "work_slug": work_slug,
                 "locator": chunk.locator,
                 "display_text": text,
                 "match_key": normalize_for_matching(text),
@@ -178,6 +193,7 @@ def upsert_chunks(conn: psycopg.Connection, records: Iterable[dict]) -> int:
             record["chunk_id"],
             record["source_id"],
             record["layer"],
+            record["work_slug"],
             json.dumps(record["locator"], ensure_ascii=False, sort_keys=True),
             record["display_text"],
             record["match_key"],
@@ -251,6 +267,7 @@ def reindex(
         layer=entry.layer,
         model_name=settings.model_name,
         vectors=vectors,
+        work_slug=str(source.get("work_slug") or ""),
     )
     url = psycopg_url(database_url if database_url else settings.database_url)
     with psycopg.connect(url) as conn:

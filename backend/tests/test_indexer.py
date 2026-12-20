@@ -117,7 +117,7 @@ def test_extension_and_schema(pg) -> None:
                                      "WHERE table_name = 'chunks'").fetchall()
     }
     assert columns == {
-        "chunk_id", "source_id", "layer", "locator", "display_text",
+        "chunk_id", "source_id", "layer", "work_slug", "locator", "display_text",
         "match_key", "model_name", "vector",
     }
     # the vector column has no fixed dimension: model swaps never need DDL
