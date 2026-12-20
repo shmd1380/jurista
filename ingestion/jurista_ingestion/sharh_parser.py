@@ -5,7 +5,10 @@ Pipeline stages 1–2 for the classical-fiqh layer (L8, decision D-19): works
 whose text interleaves a terse matn with its sharh — starting with al-Rawdha
 al-Bahiyya fi Sharh al-Lum'a al-Dimashqiyya (ticket #23, the wudu section of
 Kitab al-Tahara). The genre's defining feature is that interleaving, which
-the risalah parser cannot express.
+the risalah parser cannot express. The same page-flow ``nass`` path also
+carries quotation-scale fixtures of single-voice matns — works with no
+interleaving to express: starting with Fara'id al-Usul (ticket #26), whose
+committee-edition rendering is captured as verbatim page-flow units.
 
 Canonical text: one unit per line ``N<TAB>kind<TAB>body`` where ``kind`` is
 ``matn`` (the commented source text), ``sharh`` (commentary) or ``nass``
