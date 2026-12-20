@@ -39,10 +39,19 @@ One code base, three deployment profiles (decision D-13):
 
 `MODEL_BASE_URL` accepts any OpenAI-compatible endpoint (vLLM, Ollama, a remote gateway) — rule 2: which model server serves you is configuration, not code.
 
+## Building the index
+
+    # from the repo root, after the compose db is up (pgvector/pgvector:pg16)
+    python -m jurista.indexer
+
+Idempotent re-index over the registered sources only (rule 5); rerun after changing `MODEL_NAME` — embeddings live in the normalized match-key space on both index and query sides, and the vector column has no fixed dimension, so a model swap never needs DDL.
+
 ## Tests
 
     cd backend && pip install -e ".[dev]" && pytest -q
 
+CI runs the same gates on every push/PR: ruff ×2, backend + ingestion tests (the pgvector integration tests run against a disposable real server), the golden eval (rule 4 gate pass-rate 1.0), and the `next build`.
+
 ## Status
 
-v0.1 scaffold on branch `bootstrap/v0.1-skeleton`; work is tracked in GitHub issues (ingestion → retrieval → generation → UI → eval).
+v0.1 vertical slice: tickets #1–#6 landed (registry + §4.3 loader, parser → StructureNode, normalize → embed → pgvector, hybrid dense+sparse retrieval with ISIRI 9147 keyboard candidates, grounded generation with the rule-4 citation gate wired, golden eval green in CI); ticket #7 wires the UI to them. Open item O-2 (license review of sistani.org) still gates any ingestion batch beyond the quotation-scale fixture.
