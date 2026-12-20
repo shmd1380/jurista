@@ -64,7 +64,7 @@ layers:
   - id: L5
     slug: usul
     names: {ar: "أصول الفقه", fa: "اصول فقه", en: "Usul al-fiqh"}
-    works: "Mabadi al-wusul (al-Allamah al-Hilli); Risalat al-dirasat (al-Tabataba'i); comparable works"
+    works: "Fara'id al-Usul (al-Murtada al-Ansari, d. 1281 h); Mabadi al-wusul (al-Allamah al-Hilli); Risalat al-dirasat (al-Tabataba'i); comparable works"
     citation_scheme: "work:volume:page"
     retrieval_default: true
     notes: >
@@ -255,5 +255,45 @@ entries:
     checksum: "sha256:574af9db7b53cbffff9bbd9597c8ca82d33c6a029ee67259c981b7f9506e0402"
     files:
       - path: "backend/evals/corpus/rawda-wudu-majma-crosscheck-canonical.txt"
+        format: "txt"
+    status: registered
+
+  # -------------------------------------------------------------------------
+  # Usul vertical slice — ticket #26. First named work of the L5 layer:
+  # Fara'id al-Usul (al-Murtada al-Ansari, d. 1281 h) in the Majma' al-Fikr
+  # al-Islami committee edition (1419ق = 1377, اعداد لجنه تحقیق تراث الشیخ
+  # الاعظم for the Ansari bicentennial congress), captured at quotation
+  # scale from ghbook.ir per the owner's directive. Single-voice matn — no
+  # matn/sharh interleaving — so the sharh parser's page-flow nass path
+  # carries it unchanged. License review (open item O-2) still gates any
+  # ingestion batch (§15 risk 2); the status below is honest until the
+  # owner's review lands.
+  # -------------------------------------------------------------------------
+  - source_id: "usul.ansari.faraid-al-usul.majma-1419"
+    layer: L5
+    title:
+      ar: "فرائد الأصول"
+      en: "Fara'id al-Usul (al-Ansari) — Majma' al-Fikr al-Islami committee edition"
+    author_death_h: "1281 هـ (1864 ce) — ghbook catalog: انصاری، مرتضی بن محمدامین، 1214-1281ق"
+    edition:
+      print_pin: "اعداد لجنه تحقیق تراث الشیخ الاعظم؛ قم: مجمع الفکر الاسلامی؛ 1419ق = 1377؛ 4 جلد؛ فروست مجمع الفکر الاسلامی 24-27؛ شابک ج1 964-5662-02-8"
+      publisher: "مجمع الفکر الاسلامی، قم — per the ghbook catalog page (صفحه شناسنامه); owner verification against the print pending"
+      year: "1419ق = 1377"
+      hadith_numbering: "n/a (L5 usul: work:volume:page)"
+    provenance:
+      digitized_from: "ghbook.ir (کتابخانه دیجیتال بازار کتاب قائمیه) — فرائد الاصول (کلی، 4 جلد)، book_id 12191"
+      page_urls:
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=36D7D5AF51&page=25&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=B195EAE033&page=26&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=BE678648F8&page=27&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=78EC8D85F6&page=28&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=DB06D35ED8&page=29&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D9%81%D8%B1%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%A7%D8%B5%D9%88%D9%84&option=com_dbook&task=readonline&book_id=12191&chkhashk=53EE769AA3&page=30&Itemid=218&tmpl=component"
+      accessed: "2026-12-21"
+      license: "UNVERIFIED — owner reports the Qa'emiyeh Book Market (ghbook.ir) publishes with publisher permission for free digital distribution (PDF/HTML/EPUB downloads offered for this book); formal O-2 review pending; quotation-scale eval fixture only, NOT approved for full-text ingestion or redistribution"
+      extraction_rule: "ghbook reader HTML rendering — content_paragraph/content_text page flow per reader page; footnote bodies (div.content_note) and anchors (a.content_notelink) removed; «اشارة»/«اشاره» pointer headings removed; «ص :N» marker paragraphs removed (reader page = printed page in the captured run per the embedded markers); reader pages 25-30 captured (التمهید + المقصد الأوّل فی القطع); the run starts at the work's own opening — no trims; the rendering's outline headings kept verbatim (h3/h4 heading titles also appear inline in the flow — the committee edition's own analytic-outline style); scanned page images exist only for reader pages 1-4 (BookScanned/12200/12191/N_1_1.jpg) — digitized-text↔print matching awaits the owner"
+    checksum: "sha256:3a2daefd899f574c3529c2993937c6133dbc03139e81e8870761767a18e06565"
+    files:
+      - path: "backend/evals/corpus/faraid-usul-opening-canonical.txt"
         format: "txt"
     status: registered

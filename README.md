@@ -59,3 +59,8 @@ v0.1 vertical slice complete: tickets #1–#7 landed — registry + §4.3 loader
 The corpus has a second vertical slice (ticket #23, decision D-19): the classical-fiqh layer L8 opens with al-Rawdha al-Bahiyya (Sharh al-Lum'a) — the Kitab al-Tahara wudu section registered as a quotation-scale fixture with a matn/sharh-aware parser; O-2 and the owner's print verification still gate anything beyond it.
 
 A cross-check edition of the same wudu section — the Majma' al-Fikr al-Islami rendering (الطبعة الحديثة, 1424ق = 1382, via ghbook.ir; ticket #25) — is registered with its own edition pin and fixture, and the cross-edition agreement evidence (normalized token-sequence similarity, pinned in tests) backs the first fixture's fidelity. O-2 reviews for eshia and ghbook, and the owner's print verifications, still gate anything beyond quotation scale.
+
+L5 gains its first named work: Fara'id al-Usul (al-Ansari), the Majma'
+committee edition via ghbook.ir (ticket #26) — a quotation-scale opening
+fixture (التمهید + المقصد الأوّل فی القطع, ghbook reader pages 25-30)
+parsed through the sharh parser's page-flow path.
