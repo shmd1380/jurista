@@ -54,4 +54,4 @@ CI runs the same gates on every push/PR: ruff ×2, backend + ingestion tests (th
 
 ## Status
 
-v0.1 vertical slice: tickets #1–#6 landed (registry + §4.3 loader, parser → StructureNode, normalize → embed → pgvector, hybrid dense+sparse retrieval with ISIRI 9147 keyboard candidates, grounded generation with the rule-4 citation gate wired, golden eval green in CI); ticket #7 wires the UI to them. Open item O-2 (license review of sistani.org) still gates any ingestion batch beyond the quotation-scale fixture.
+v0.1 vertical slice complete: tickets #1–#7 landed — registry + §4.3 loader, parser → StructureNode, normalize → embed → pgvector, hybrid dense+sparse retrieval with ISIRI 9147 keyboard candidates, grounded generation with the rule-4 citation gate wired, and the UI rendering answers, citations and gate explanations end to end; the golden eval stays green in CI. Open item O-2 (license review of sistani.org) still gates any ingestion batch beyond the quotation-scale fixture.
