@@ -55,3 +55,5 @@ CI runs the same gates on every push/PR: ruff ×2, backend + ingestion tests (th
 ## Status
 
 v0.1 vertical slice complete: tickets #1–#7 landed — registry + §4.3 loader, parser → StructureNode, normalize → embed → pgvector, hybrid dense+sparse retrieval with ISIRI 9147 keyboard candidates, grounded generation with the rule-4 citation gate wired, and the UI rendering answers, citations and gate explanations end to end; the golden eval stays green in CI. Open item O-2 (license review of sistani.org) still gates any ingestion batch beyond the quotation-scale fixture.
+
+The corpus has a second vertical slice (ticket #23, decision D-19): the classical-fiqh layer L8 opens with al-Rawdha al-Bahiyya (Sharh al-Lum'a) — the Kitab al-Tahara wudu section registered as a quotation-scale fixture with a matn/sharh-aware parser; O-2 and the owner's print verification still gate anything beyond it.

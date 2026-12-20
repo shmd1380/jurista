@@ -11,6 +11,11 @@
 # (ticket #1). Open item O-2 (license review of each digitization source)
 # still gates any ingestion batch (§15 risk 2); license status is recorded
 # verbatim, never assumed.
+#
+# Layer L8 (classical fiqh — mutun & shuruh) added by owner directive
+# (2026-12-20, decision D-19): first work al-Rawdha al-Bahiyya (Sharh
+# al-Lum'a), Kitab al-Tahara wudu section, quotation-scale fixture
+# (ticket #23).
 # =============================================================================
 version: 1
 
@@ -85,10 +90,24 @@ layers:
     notes: >
       Opt-in at query time (§4.2); never silently mixed into corpus answers.
 
+  - id: L8
+    slug: classical_fiqh
+    names: {ar: "المتون والشروح الفقهية", fa: "متون و شروح فقهی", en: "Classical fiqh (mutun & shuruh)"}
+    works: "Al-Rawdha al-Bahiyya fi Sharh al-Lum'a al-Dimashqiyya (al-Shahid al-Thani, d. 965 h); comparable mutun and shuruh of fiqh al-istidlali"
+    citation_scheme: "work:volume:page | work:kitab:bab"
+    retrieval_default: true
+    notes: >
+      Classical manuals and their commentaries (added by owner directive
+      2026-12-20, decision D-19): they ground the ikhtilaf analysis (§5.2
+      names Shahid Thani) and the dictionary's juristic definitions in the
+      classical school. The matn/sharh interleaving is a first-class
+      structural feature (sharh_parser.py); page-anchored citations pin the
+      printed edition (§4.3).
+
 # -----------------------------------------------------------------------------
 # Mandatory metadata for every entry (ARCHITECTURE.md §4.3):
 #   source_id        - stable slug, e.g. "risalah.<marja>.<edition-year>"
-#   layer            - one of the layer ids above (L1..L7)
+#   layer            - one of the layer ids above (L1..L8)
 #   title            - work title (display string; never normalized, rule 3)
 #   author_death_h   - author with Hijri death date
 #   edition          - PRINTED EDITION PIN: publisher, year, volume-specific
@@ -152,5 +171,49 @@ entries:
     checksum: "sha256:81e4e6da3585526b3c04bad2f6099fbb0669b1780429be58c24685db47ab8d40"
     files:
       - path: "backend/evals/corpus/minhaj-wudu-canonical.txt"
+        format: "txt"
+    status: registered
+
+  # -------------------------------------------------------------------------
+  # Classical-fiqh vertical slice — ticket #23 (decision D-19, L8).
+  # First work of the mutun & shuruh layer: al-Rawdha al-Bahiyya (Sharh
+  # al-Lum'a), Kitab al-Tahara wudu section. The canonical text is the sha-
+  # pinned eval fixture corpus, one copy only
+  # (backend/evals/corpus/rawda-tahara-wudu-canonical.txt), parsed by the
+  # sharh parser (matn/sharh/nass units, bab structure from the printed
+  # فهرست). License review (open item O-2) still gates any ingestion batch
+  # (§15 risk 2); the status below is honest until the owner's review lands.
+  # -------------------------------------------------------------------------
+  - source_id: "fiqh.shahid-thani.rawda-bahiyya"
+    layer: L8
+    title:
+      ar: "الروضة البهية في شرح اللمعة الدمشقية"
+      en: "Al-Rawdha al-Bahiyya fi Sharh al-Lum'a al-Dimashqiyya"
+    author_death_h: "965 هـ (1558 ce) per most biographical sources; the digitization catalog records ٩٦٦ هـ — verbatim discrepancy carried until owner review"
+    edition:
+      print_pin: "تحقيق السيد محمد كلانتر؛ الطبعة الأولى-الثانية؛ سنة الطبع ١٣٨٦-١٣٩٨ هـ"
+      publisher: "جامعة النجف الدينية، النجف — per library catalog records; the digitization catalog leaves the publisher blank (owner verification pending)"
+      year: "١٣٨٦-١٣٩٨ هـ"
+      hadith_numbering: "n/a (L8 classical sharh: work:volume:page)"
+    provenance:
+      digitized_from: "lib.eshia.ir — الروضة البهية في شرح اللمعة الدمشقية، ج 1 (book 10102)"
+      page_urls:
+        - "https://lib.eshia.ir/10102/1/317"
+        - "https://lib.eshia.ir/10102/1/318"
+        - "https://lib.eshia.ir/10102/1/320"
+        - "https://lib.eshia.ir/10102/1/321"
+        - "https://lib.eshia.ir/10102/1/322"
+        - "https://lib.eshia.ir/10102/1/323"
+        - "https://lib.eshia.ir/10102/1/324"
+        - "https://lib.eshia.ir/10102/1/325"
+        - "https://lib.eshia.ir/10102/1/326"
+        - "https://lib.eshia.ir/10102/1/327"
+        - "https://lib.eshia.ir/10102/1/328"
+      accessed: "2026-12-20"
+      license: "UNVERIFIED — open item O-2 pending; quotation-scale eval fixture only, NOT approved for full-text ingestion or redistribution"
+      extraction_rule: "eshia HTML rendering — div.text page flow per page, footnote anchors and the div.explanation apparatus removed, HTML whitespace collapsed; matn phrases kept exactly where the rendering parenthesizes them; digital page 319 of the run excluded (digitization anomaly: Ramadan-kaffarah text inside the Tahara run); the p317 head fragment continuing the uncaptured p316 trimmed; other page-boundary sentence continuations kept verbatim (their neighbors are captured); matn attribution cross-checked against the Lum'a rendering (eshia book 10034) — phrase-level matn/sharh refinement awaits the owner's print pass"
+    checksum: "sha256:0d36bc96bfd7640ea6ac0050de8da80657fdfb53edda433404f2aedfb2d6363b"
+    files:
+      - path: "backend/evals/corpus/rawda-tahara-wudu-canonical.txt"
         format: "txt"
     status: registered
