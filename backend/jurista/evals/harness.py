@@ -21,6 +21,9 @@ sources/registry.yaml (ticket #1). The eval CLI validates the fixture
 against the registry — registered source id + checksum pin (rule 5, §15
 risk 6) — and passes the registered ids to the gate. Direct harness use
 (tests) may omit the registry and falls back to fixture self-registration.
+Parse + structure (pipeline stages 1–2) live in ``jurista_ingestion.parser``
+(ticket #2): the harness verifies checksums, hands the canonical text and
+the structure map to the real parser, and drives the real chunker.
 
 Binding rules honored here:
 * rule 3 — normalization and match keys are matching-only; display text in
@@ -49,7 +52,6 @@ from jurista.citations import Citation, gate_answer
 from jurista.normalization import normalize_for_matching
 
 if TYPE_CHECKING:
-    from jurista_ingestion import StructureNode
     from jurista_ingestion.chunker import Chunk
 
     from jurista.evals.registry import Registry
@@ -191,73 +193,6 @@ class EvalReport:
 # --- loading ----------------------------------------------------------------------
 
 
-def _build_tree(structure: dict, masalahs: list[tuple[int, str]]) -> StructureNode:
-    """Assemble the StructureNode tree: work > kitab > mabhath > fasls > masalahs.
-
-    The fasl map in structure.yaml assigns mas'alah ranges to chapters; the
-    canonical text file supplies the verbatim mas'alah bodies. Every mas'alah
-    must land in exactly one fasl range.
-    """
-    from jurista_ingestion import StructureNode
-
-    work = structure["structure"]
-    fasl_defs = work["fasls"]
-
-    def masalah_node(no: int, text: str) -> StructureNode:
-        return StructureNode(
-            kind="masalah",
-            title=f"مسألة {no}",
-            locator={"masalah": str(no)},
-            text=text,
-        )
-
-    fasl_nodes: list[StructureNode] = []
-    for index, fasl in enumerate(fasl_defs, start=1):
-        in_range = [m for m in masalahs if fasl["first_masalah"] <= m[0] <= fasl["last_masalah"]]
-        if len(in_range) != fasl["count"]:
-            raise ValueError(
-                f"fasl-{index} ({fasl['title']}): expected {fasl['count']} masalahs in "
-                f"[{fasl['first_masalah']}, {fasl['last_masalah']}], found {len(in_range)}"
-            )
-        fasl_nodes.append(
-            StructureNode(
-                kind="fasl",
-                title=fasl["title"],
-                locator={"fasl": fasl["locator"]},
-                children=[masalah_node(no, text) for no, text in in_range],
-            )
-        )
-    covered = sum(len(node.children) for node in fasl_nodes)
-    if covered != len(masalahs):
-        raise ValueError(
-            f"fasl map covers {covered} of {len(masalahs)} masalahs — "
-            "ranges must partition the canonical text"
-        )
-    mabhath = work["mabhath"]
-    kitab = work["kitab"]
-    return StructureNode(
-        kind=work["kind"],
-        title=work["title"],
-        locator=work["locator"],
-        children=[
-            StructureNode(
-                kind=kitab["kind"],
-                title=kitab["title"],
-                locator=kitab["locator"],
-                children=[
-                    StructureNode(
-                        kind=mabhath["kind"],
-                        title=mabhath["title"],
-                        locator=mabhath["locator"],
-                        text=mabhath.get("text"),
-                        children=fasl_nodes,
-                    )
-                ],
-            )
-        ],
-    )
-
-
 def load_fixture(path: str | Path) -> Fixture:
     """Load the corpus fixture, verify its checksum, chunk with the real chunker.
 
@@ -266,6 +201,7 @@ def load_fixture(path: str | Path) -> Fixture:
     verified before anything is evaluated (§15 risk 6).
     """
     from jurista_ingestion.chunker import chunk_tree
+    from jurista_ingestion.parser import build_structure_tree, parse_canonical_text
 
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     source = raw["source"]
@@ -278,16 +214,12 @@ def load_fixture(path: str | Path) -> Fixture:
             "the recorded provenance (refusing to evaluate — §15 risk 6)"
         )
 
-    masalahs: list[tuple[int, str]] = []
-    for line in canonical.splitlines():
-        if not line.strip():
-            continue
-        no, body = line.split("\t", 1)
-        masalahs.append((int(no), body.strip()))
+    masalahs = parse_canonical_text(canonical)
     if len(masalahs) != source["masalah_count"]:
         raise ValueError("fixture masalah_count mismatch")
 
-    root = _build_tree(raw, masalahs)
+    edition_pin = (source.get("edition") or {}).get("print_pin")
+    root = build_structure_tree(raw["structure"], masalahs, edition_pin=edition_pin)
     chunks = chunk_tree(root, source_id=source["source_id"])
     citable: dict[str, str] = {}
     work_slug = source["work_slug"]
