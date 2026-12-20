@@ -33,7 +33,7 @@ source:
   - 156
   - 159
   - 161
-fixture_status: 'eval fixture — registry entry lands with ticket #1 (this provenance block is drafted to be lifted into sources/registry.yaml)'
+fixture_status: 'eval fixture — registered in sources/registry.yaml as risalah.sistani.minhaj.1445 (ticket #1); the registry entry is authoritative going forward, this block remains the fixture''s own provenance record'
 structure:
   kind: work
   title: منهاج الصالحين ـ الجزء الأول (الطبعة المصححة 1445 هـ.)
