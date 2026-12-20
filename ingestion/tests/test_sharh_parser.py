@@ -1,4 +1,4 @@
-"""Tests for the sharh parser — pipeline stages 1–2 (issue #23).
+"""Tests for the sharh parser — pipeline stages 1–2 (ticket #23, D-19).
 
 Fixture-derived: the real corpus (backend/evals/corpus — the registered
 fiqh.shahid-thani.rawda-bahiyya slice from ticket #23) drives the main

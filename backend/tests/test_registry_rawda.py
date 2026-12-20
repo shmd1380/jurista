@@ -1,4 +1,4 @@
-"""Registry contract tests for the classical-fiqh layer (issue #23, D-19).
+"""Registry contract tests for the classical-fiqh layer (ticket #23, D-19).
 
 The Rawdha al-Bahiyya (Sharh al-Lum'a) is the first L8 source. These tests
 mirror test_registry.py's contract for it: §4.3 mandatory metadata, the
