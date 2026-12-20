@@ -1,0 +1,78 @@
+schema: jurista.corpus-fixture.v1
+source:
+  source_id: fiqh.shahid-thani.rawda-bahiyya.majma-1424
+  layer: L8
+  work_slug: al-rawda-al-bahiyya-majma-1424
+  title: الروضة البهية في شرح اللمعة الدمشقية
+  author_death_h: 965 هـ (1558 ce) per most biographical sources; both digitization catalogs record ٩٦٦ هـ / 966ق — verbatim discrepancy carried until owner review
+  edition:
+    print_pin: "الطبعة الحديثة؛ قم: مجمع الفکر الاسلامی؛ 1424ق = 1382؛ فروست مجمع الفکر الاسلامی 40-43؛ شابک (دوره) 964-5662-44-3"
+    publisher: "مجمع الفکر الاسلامی، قم — per the ghbook catalog page (صفحه شناسنامه); owner verification against the print pending"
+    year: 1424ق = 1382
+    hadith_numbering: 'n/a (L8 classical sharh: work:volume:page)'
+  provenance:
+    digitized_from: "ghbook.ir (کتابخانه دیجیتال بازار کتاب قائمیه) — الروضه البهيه في شرح اللمعه الدمشقيه (الطبعه الحديثه)، book_id 6725"
+    page_urls:
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=DA00F1AB01&page=75&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=1BFB307852&page=76&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=55804D06DB&page=77&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=E86946451D&page=78&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=5C8296C36F&page=79&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=514E78AE58&page=80&Itemid=218&tmpl=component"
+      - "https://www.ghbook.ir/index.php?name=%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D9%87+%D8%A7%D9%84%D8%A8%D9%87%D9%8A%D9%87+%D9%81%D9%8A+%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%84%D9%85%D8%B9%D9%87+%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%D9%87+%28%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%D9%87+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D9%87%29&option=com_dbook&task=readonline&book_id=6725&chkhashk=4CD8FCF7C6&page=81&Itemid=218&tmpl=component"
+    accessed: '2026-12-21'
+    license: "UNVERIFIED — owner reports the publisher (Majma' al-Fikr al-Islami) authorizes free digital distribution through ghbook (the Qa'emiyeh Book Market); the site's HTML/PDF downloads for this book were removed at the publisher's request (reader + apk/ghb/ghm/jar remain); formal O-2 review pending; quotation-scale cross-check fixture only, NOT approved for full-text ingestion or redistribution"
+    extraction_rule: "ghbook reader HTML rendering — content_paragraph/content_text page flow per reader page; footnote bodies (div.content_note) and footnote anchors (a.content_notelink) removed; headings rendered as «اشارة» (TOC pointers) removed; «ص :N» page-marker paragraphs removed (the page number is recorded per unit in unit_pages — the embedded markers confirm reader page = printed page of this edition in the captured run); digital p75 trimmed to the h5 fasl heading الفصل «الأوّل» «فی الوضوء» (the pre-fasl tail of the المطهّرات section excluded); digital p81 trimmed at the h6 heading [الشک فی الطهارة] (out of scope); matn phrases kept exactly where the rendering wraps them in «...» guillemets — phrase-level matn/sharh refinement awaits the owner's print pass"
+  canonical_text_file: rawda-wudu-majma-crosscheck-canonical.txt
+  canonical_text_sha256: sha256:574af9db7b53cbffff9bbd9597c8ca82d33c6a029ee67259c981b7f9506e0402
+  unit_count: 7
+  unit_format: 'N<TAB>kind<TAB>body — kind in {matn, sharh, nass}; this fixture uses nass (verbatim page-flow units)'
+  trimmed:
+  - p75 head — the pre-fasl tail of the المطهّرات section (h4 «الطهارات ثلاثة», its pointer heading and the repeated heading paragraph) excluded; the unit starts at the h5 fasl heading
+  - p81 tail — the h6 heading [الشک فی الطهارة] and everything after excluded (out of scope)
+  crosscheck_of: fiqh.shahid-thani.rawda-bahiyya
+fixture_status: 'eval fixture — registered in sources/registry.yaml as fiqh.shahid-thani.rawda-bahiyya.majma-1424 (ticket #25); the registry entry is authoritative going forward, this block remains the fixture''s own provenance record'
+structure:
+  kind: work
+  title: الروضة البهية في شرح اللمعة الدمشقية — الطبعة الحديثة (مجمع الفکر الاسلامی)
+  locator:
+    work: al-rawda-al-bahiyya
+  kitab:
+    kind: kitab
+    title: کتاب الطهارة
+    locator:
+      kitab: kitab-al-tahara
+  babs:
+  - kind: bab
+    title: الفصل «الأوّل» «فی الوضوء»
+    locator: fasl-al-wudu
+    first_unit: 1
+    last_unit: 1
+    count: 1
+    unit_pages: {'1': '75'}
+    toc_pages: 75
+  - kind: bab
+    title: '[واجباب الوضوء]'
+    locator: bab-wajibat-al-wudu
+    first_unit: 2
+    last_unit: 4
+    count: 3
+    unit_pages: {'2': '76', '3': '77', '4': '78'}
+    toc_pages: 76-78
+  - kind: bab
+    title: '[سنن الوضوء]'
+    locator: bab-sunan-al-wudu
+    first_unit: 5
+    last_unit: 7
+    count: 3
+    unit_pages: {'5': '79', '6': '80', '7': '81'}
+    toc_pages: 79-81
+  notes: >-
+    Bab boundaries follow the rendering's own headings (h5/h6) and this edition's
+    TOC pages. Pages straddle sections (p76 carries the tail of the mawjibat
+    discussion before the [واجباب الوضوء] heading; p79 carries a wajibat tail
+    before [سنن الوضوء]), so the split follows the TOC pages of this edition —
+    refined when the owner pins the print. The Majma' edition is a distinct
+    تحقیق with its own manuscript readings (its apparatus notes, e.g. «فها هنا
+    فصول» where the كلانتر edition reads «فهنا فصول ثلاثة») — the two fixtures
+    are deliberately NOT merged.
