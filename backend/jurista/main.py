@@ -7,7 +7,17 @@ from jurista.config import Settings
 from jurista.routers import chat, health, retrieval
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    search_service=None,
+) -> FastAPI:
+    """Build the app; ``search_service`` (ticket 5) wires real retrieval.
+
+    Deployments construct :class:`jurista.search.SearchService` from the
+    environment (rule 2) and pass it in; unwired instances keep serving
+    the frozen stub contract on /v1/search.
+    """
     settings = settings or Settings()
     app = FastAPI(
         title="Jurista Research Backend",
@@ -25,6 +35,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["*"],
     )
     app.state.settings = settings
+    app.state.search_service = search_service
     app.include_router(health.router)
     app.include_router(retrieval.router)
     app.include_router(chat.router)

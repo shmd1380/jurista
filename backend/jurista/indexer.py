@@ -8,12 +8,16 @@ normalize → embed → store, keyed on the chunker's deterministic chunk_id:
   display text; the match key is matching-only and never displayed).
 - **vectors**: the thin :class:`~jurista.embedding.EmbeddingClient`
   (``MODEL_BASE_URL`` / ``MODEL_NAME``, OpenAI-compatible contract) embeds
-  the verbatim display text. The ``vector`` column carries NO fixed
-  dimension, so swapping ``MODEL_NAME`` (a different embedding model,
-  vLLM <-> Ollama) needs no DDL and no code edits — just re-run the
-  command. The v0.1 corpus is 96 chunks: exact-scan distance is the right
-  default; a hnsw ANN index needs fixed dims and lands with scale
-  (ticket 5+).
+  the **normalized match key** — vectors live in the normalized space on
+  BOTH sides (index-side embeds the match key, query-side embeds the
+  normalized query, §11.2 / ticket 5), so dense retrieval is robust to
+  tashkeel/keyboard variants and the two spaces are comparable. The
+  verbatim display text stays untouched in ``display_text``. The
+  ``vector`` column carries NO fixed dimension, so swapping
+  ``MODEL_NAME`` (a different embedding model, vLLM <-> Ollama) needs no
+  DDL and no code edits — just re-run the command. The v0.1 corpus is 96
+  chunks: exact-scan distance is the right default; a hnsw ANN index
+  needs fixed dims and lands with scale (ticket 5+).
 - **idempotency**: every write is an upsert keyed on ``chunk_id`` (a
   deterministic function of (source_id, locator, segment index) per the
   chunker) — re-indexing overwrites in place, never duplicates. Each row
@@ -75,8 +79,10 @@ __all__ = [
     "build_records",
     "ensure_schema",
     "main",
+    "psycopg_url",
     "reindex",
     "upsert_chunks",
+    "vector_literal",
 ]
 
 _SCHEMA = """
@@ -116,12 +122,12 @@ class ReindexResult:
     model_name: str
 
 
-def _psycopg_url(database_url: str) -> str:
+def psycopg_url(database_url: str) -> str:
     """Settings keeps the SQLAlchemy-style URL; psycopg3 wants the plain one."""
     return database_url.replace("postgresql+psycopg://", "postgresql://", 1)
 
 
-def _vector_literal(vector: Sequence[float]) -> str:
+def vector_literal(vector: Sequence[float]) -> str:
     """pgvector text form ('[1.5,2.5]') — full float precision, no adapter."""
     return "[" + ",".join(repr(float(component)) for component in vector) + "]"
 
@@ -159,7 +165,7 @@ def build_records(
                 "display_text": text,
                 "match_key": normalize_for_matching(text),
                 "model_name": model_name,
-                "vector": _vector_literal(vector),
+                "vector": vector_literal(vector),
             }
         )
     return records
@@ -233,7 +239,12 @@ def reindex(
     chunks = chunk_tree(root, source_id=source_id)
 
     client = embedder if embedder is not None else client_from_settings(settings)
-    vectors = client.embed([chunk.text for chunk in chunks])
+    # §11.2 / ticket 5: vectors live in the normalized match-key space on both
+    # sides — the index embeds the MATCH KEY, retrieval embeds the normalized
+    # query. Display text itself is never embedded and stays verbatim in
+    # display_text (rule 3).
+    match_keys = [normalize_for_matching(chunk.text) for chunk in chunks]
+    vectors = client.embed(match_keys)
 
     records = build_records(
         chunks,
@@ -241,7 +252,7 @@ def reindex(
         model_name=settings.model_name,
         vectors=vectors,
     )
-    url = _psycopg_url(database_url if database_url else settings.database_url)
+    url = psycopg_url(database_url if database_url else settings.database_url)
     with psycopg.connect(url) as conn:
         ensure_schema(conn)
         stored = upsert_chunks(conn, records)
