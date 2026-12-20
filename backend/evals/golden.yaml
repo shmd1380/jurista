@@ -1,0 +1,255 @@
+schema: jurista.golden.v1
+source_under_test:
+  source_id: risalah.sistani.minhaj.1445
+  layer: L6
+  work_slug: minhaj-al-salihin
+  fixture: corpus/structure.yaml
+baseline_retriever:
+  kind: lexical-normalized-v0
+  description: 'deterministic harness baseline: normalized token overlap + containment boost + longest contiguous run; light prefix folding (ال/و/ب/ل/ف on token heads). Replaced by hybrid dense+sparse (ticket 5); measures regression, not quality ceiling.'
+  top_k: 5
+tier_contract:
+- tier: exact_quote
+  meaning: quote -> source lookup; gold is unambiguous
+- tier: concept
+  meaning: paraphrase / fa question over ar text; lexical baseline expected low
+- tier: adversarial
+  meaning: tashkeel + keyboard + hamza variants; catches normalization regressions
+targets:
+  gate_pass_rate: 1.0
+  tier_targets:
+    exact_quote: 1.0
+    adversarial: 1.0
+    concept: raise above the recorded baseline with dense retrieval (tickets 4-5)
+  note: rule 4 is absolute (§7.2 rule 4); hit-rate targets are recorded per tier, tuned when the real retriever lands
+baselines:
+  exact_quote: 1.0
+  concept: 0.5
+  adversarial: 1.0
+  note: measured on the lexical-normalized-v0 baseline at fixture commit time; CI fails on any tier dropping below its baseline (regression gate, D-17)
+pairs:
+- id: G-001
+  tier: exact_quote
+  question: «إذا كان ظاهر الجبيرة طاهراً لا يضرّه نجاسة باطنها» — هذا نص أيّ مسألة في منهاج الصالحين؟
+  expect:
+    locators:
+    - minhaj-al-salihin:116
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:116
+      snippet: إذا كان ظاهر الجبيرة طاهراً لا يضرّه نجاسة باطنها
+  note: masalah 116
+- id: G-002
+  tier: exact_quote
+  question: 'من أيّ مسألةٍ هذا النص: «المرفق: مجمع عظمي الذراع والعضد»؟'
+  expect:
+    locators:
+    - minhaj-al-salihin:76
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:76
+      snippet: 'المرفق: مجمع عظمي الذراع والعضد'
+  note: masalah 76
+- id: G-003
+  tier: exact_quote
+  question: «الوضوء مع الجبيرة رافع للحدث، وكذلك الغُسل» — هذا ورد في أيّ مسألة؟
+  expect:
+    locators:
+    - minhaj-al-salihin:125
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:125
+      snippet: الوضوء مع الجبيرة رافع للحدث، وكذلك الغُسل
+  note: masalah 125
+- id: G-004
+  tier: exact_quote
+  question: أين يرد هذا النص؟ «لا يجوز للمحدث مسّ كتابة القرآن حتّى المدّ والتشديد»
+  expect:
+    locators:
+    - minhaj-al-salihin:163
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:163
+      snippet: لا يجوز للمحدث مسّ كتابة القرآن حتّى المدّ والتشديد
+  note: masalah 163
+- id: G-005
+  tier: exact_quote
+  question: «يجب مسح القدمين من أطراف الأصابع إلى المفصل بين الساق والقدم» — من أيّ مسألة هذا الكلام؟
+  expect:
+    locators:
+    - minhaj-al-salihin:95
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:95
+      snippet: يجب مسح القدمين من أطراف الأصابع إلى المفصل بين الساق والقدم
+  note: masalah 95
+- id: G-006
+  tier: concept
+  question: آیا مسح روی جورب یا خف بدون عذر شرعی در وضو صحیح است؟
+  expect:
+    locators:
+    - minhaj-al-salihin:97
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:97
+      snippet: لا يجزئ المسح على الحائل - كالخفّ والجورب - لغير ضرورة
+  note: masalah 97
+- id: G-007
+  tier: concept
+  question: مسح سر در وضو از کجا تا کجا است و مقدار آن چقدر است؟
+  expect:
+    locators:
+    - minhaj-al-salihin:87
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:87
+      snippet: يجب مسح مقدّم الرأس - وهو ما يقارب ربعه ممّا يلي الجبهة - بما بقي من بلّة اليد
+  note: masalah 87
+- id: G-008
+  tier: concept
+  question: وضو با آب مضاف یا آب نجس چه حکمی دارد؟
+  expect:
+    locators:
+    - minhaj-al-salihin:132
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:132
+      snippet: لا فرق في عدم صحّة الوضوء بالماء المضاف، أو النجس، أو مع الحائل
+  note: masalah 132
+- id: G-009
+  tier: concept
+  question: اگر کسی با ظرف طلا یا نقره وضو بگیرد وضویش صحیح است؟
+  expect:
+    locators:
+    - minhaj-al-salihin:130
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:130
+      snippet: إذا توضّأ من إناء الذهب أو الفضّة
+  note: masalah 130
+- id: G-010
+  tier: concept
+  question: موالاة در وضو چیست و چه زمانی باعث بطلان وضو می‌شود؟
+  expect:
+    locators:
+    - minhaj-al-salihin:141
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:141
+      snippet: الموالاة، وهي التتابع العرفيّ في الغسل والمسح
+  note: masalah 141
+- id: G-011
+  tier: concept
+  question: ما حكم الوضوء بالماء المضاف أو النجس؟
+  expect:
+    locators:
+    - minhaj-al-salihin:132
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:132
+      snippet: لا فرق في عدم صحّة الوضوء بالماء المضاف، أو النجس، أو مع الحائل
+  note: masalah 132
+- id: G-012
+  tier: adversarial
+  question: أين هذا النص؟ «يَجِبُ مَسْحُ مُقَدَّمِ الرَّأْسِ بِمَا بَقِيَ مِنْ بَلَّةِ الْيَدِ»
+  expect:
+    locators:
+    - minhaj-al-salihin:87
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:87
+      snippet: يجب مسح مقدّم الرأس - وهو ما يقارب ربعه ممّا يلي الجبهة - بما بقي من بلّة اليد
+  note: masalah 87
+- id: G-013
+  tier: adversarial
+  question: «إذا كان ظاهر الجبیرة طاهراً لا یضّره نجاسة باطنها» — من أيّ مسألة؟
+  expect:
+    locators:
+    - minhaj-al-salihin:116
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:116
+      snippet: إذا كان ظاهر الجبيرة طاهراً لا يضرّه نجاسة باطنها
+  note: masalah 116
+- id: G-014
+  tier: adversarial
+  question: «الوضو مع الجبیره رافع للحدث وكذلك الغسل» — أين يرد هذا؟
+  expect:
+    locators:
+    - minhaj-al-salihin:125
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:125
+      snippet: الوضوء مع الجبيرة رافع للحدث، وكذلك الغُسل
+  note: masalah 125
+- id: G-015
+  tier: adversarial
+  question: مسح روی جبیره با رطوبت خودش چگونه است؟
+  expect:
+    locators:
+    - minhaj-al-salihin:107
+    citations:
+    - marker: S1
+      source_id: risalah.sistani.minhaj.1445
+      layer: L6
+      locator: minhaj-al-salihin:107
+      snippet: لو كانت الجبيرة على العضو الماسح مسح ببلّتها
+  note: masalah 107
+negative_gate_cases:
+- id: N-001
+  why: 'snippet word-swapped (طاهراً -> نجساً): not in the cited chunk'
+  citation:
+    source_id: risalah.sistani.minhaj.1445
+    layer: L6
+    locator: minhaj-al-salihin:116
+    snippet: إذا كان ظاهر الجبيرة نجساً لا يضرّه نجاسة باطنها
+  expect_violation: snippet-not-in-chunk
+- id: N-002
+  why: 3-segment locator; L6 scheme (work:masalah) allows 2
+  citation:
+    source_id: risalah.sistani.minhaj.1445
+    layer: L6
+    locator: minhaj-al-salihin:116:page
+    snippet: ''
+  expect_violation: invalid-locator
+- id: N-003
+  why: source_id not registered
+  citation:
+    source_id: risalah.unknown.source
+    layer: L6
+    locator: minhaj-al-salihin:116
+    snippet: ''
+  expect_violation: unknown-source
+- id: N-004
+  why: content-bearing turn with zero citations and no summary allowance
+  citation: null
+  expect_violation: no-citations
+circularity_note: 'AI-drafted hypotheses (D-17 §12.3): locator + verbatim snippet pairs are machine-verifiable today; RELEVANCE labels require jurist validation before gold v1 freeze'
