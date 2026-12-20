@@ -31,4 +31,9 @@ echo "==> ingestion tests"
 echo "==> golden eval (harness v0.1, issue #8)"
 (cd backend && python3 -m jurista.evals.run_eval --golden evals/golden.yaml >/dev/null)
 
-echo "==> OK: lint clean, all tests passing, golden eval green"
+echo "==> app build (next build, issue #13)"
+node --version
+npm --version
+(cd app && npm install --no-audit --no-fund && npm run build)
+
+echo "==> OK: lint clean, all tests passing, golden eval green, app build green"
