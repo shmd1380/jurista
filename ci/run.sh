@@ -24,6 +24,9 @@ echo "==> Installing declared dependencies (pyproject [dev] extras)"
 python3 -m pip install --quiet --disable-pip-version-check \
   './backend[dev]' './ingestion[dev]'
 
+echo "==> workflow mirror in sync (.github/workflows/ci.yml == ci/github-workflow.yml)"
+diff -q .github/workflows/ci.yml ci/github-workflow.yml
+
 echo "==> ruff (backend)"
 (cd backend && python3 -m ruff check .)
 
