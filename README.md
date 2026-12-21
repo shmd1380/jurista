@@ -18,7 +18,7 @@ One code base, three deployment profiles (decision D-13):
     app/         Next.js thin shell — session/auth/proxy only (binding rule 1)
     ingestion/   Structure-aware ingestion pipeline (binding rule 5)
     sources/     Source registry — single source of truth for corpus + citation schemas
-    docs/        Architecture, decisions (D-xx), open items (O-xx)
+    docs/        Architecture, decisions (D-xx), open items (O-xx), owner runbook
 
 ## Binding rules (non-negotiable)
 
@@ -64,3 +64,9 @@ L5 gains its first named work: Fara'id al-Usul (al-Ansari), the Majma'
 committee edition via ghbook.ir (ticket #26) — a quotation-scale opening
 fixture (التمهید + المقصد الأوّل فی القطع, ghbook reader pages 25-30)
 parsed through the sharh parser's page-flow path.
+
+The human operations runbook for the classical-fiqh pilot — steps that
+require the owner, the ghbook text-source ruling, and compliance boundaries —
+lives in [`docs/OPERATIONS-RAWDA-TAHARA.md`](docs/OPERATIONS-RAWDA-TAHARA.md)
+(v1.1: English conversion of the bilingual working manual, merged with the
+v1.0 evidence base).
